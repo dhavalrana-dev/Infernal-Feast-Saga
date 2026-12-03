@@ -14,7 +14,7 @@
 
 ## Controls and camera
 
-The graybox builds a runtime Enhanced Input mapping context for keyboard/mouse and basic gamepad bindings, including sprint. Replace the runtime prototype context with authored/configurable assets and add a separate responsive touch context/HUD before mobile usability testing. Camera follows a spring arm with collision and bounded lag. Lock-on selection and camera assist are separate systems so the player can disable or tune assistance.
+The graybox builds a runtime Enhanced Input mapping context for keyboard/mouse and basic gamepad bindings, including sprint. A native UMG `UIFMobileHUD` provides touch movement/look zones and combat/resource buttons, with a safe-zone health/progression display. Replace the prototype bindings with authored/configurable assets, then profile and validate multitouch on Android. Camera follows a spring arm with collision and bounded lag. Lock-on selection and camera assist are separate systems so the player can disable or tune assistance.
 
 ## Physics and interaction
 

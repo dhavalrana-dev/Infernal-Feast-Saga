@@ -1,6 +1,7 @@
 #include "IFPlayableCharacter.h"
 #include "IFElementalResource.h"
 #include "IFTrainingEnemy.h"
+#include "IFMobileHUD.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputAction.h"
@@ -54,7 +55,11 @@ AIFPlayableCharacter::AIFPlayableCharacter()
 	Head->SetRelativeScale3D(FVector(0.37f));
 }
 
-void AIFPlayableCharacter::BeginPlay() { Super::BeginPlay(); }
+void AIFPlayableCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	EnsureMobileHUD();
+}
 
 void AIFPlayableCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
@@ -62,7 +67,18 @@ void AIFPlayableCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	{
 		EnhancedInputSubsystem->RemoveMappingContext(PrototypeMappingContext);
 	}
+	if (MobileHUD) MobileHUD->RemoveFromParent();
 	Super::EndPlay(EndPlayReason);
+}
+
+void AIFPlayableCharacter::EnsureMobileHUD()
+{
+	if (MobileHUD) return;
+	if (APlayerController* PC = Cast<APlayerController>(GetController()))
+	{
+		MobileHUD = CreateWidget<UIFMobileHUD>(PC, UIFMobileHUD::StaticClass());
+		if (MobileHUD) MobileHUD->AddToViewport(100);
+	}
 }
 
 void AIFPlayableCharacter::Tick(float DeltaSeconds)
@@ -84,6 +100,7 @@ void AIFPlayableCharacter::Tick(float DeltaSeconds)
 void AIFPlayableCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	EnsureMobileHUD();
 	UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
 	if (!EnhancedInput) return;
 
@@ -201,6 +218,20 @@ void AIFPlayableCharacter::LookUp(const FInputActionValue& Value) { AddControlle
 
 void AIFPlayableCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
 void AIFPlayableCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
+
+void AIFPlayableCharacter::ApplyTouchMove(FVector2D StickInput)
+{
+	if (!Controller || StickInput.IsNearlyZero()) return;
+	const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+	AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), StickInput.Y);
+	AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), StickInput.X);
+}
+
+void AIFPlayableCharacter::ApplyTouchLook(FVector2D LookDelta)
+{
+	AddControllerYawInput(LookDelta.X * 0.12f);
+	AddControllerPitchInput(-LookDelta.Y * 0.12f);
+}
 
 void AIFPlayableCharacter::LightAttack()
 {

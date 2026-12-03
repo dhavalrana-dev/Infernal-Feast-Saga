@@ -16,7 +16,7 @@
 | UnrealBuildTool | UE 5.8 UBT executable exists |
 | Visual Studio Build Tools | VS 18 BuildTools, MSVC 14.51.36231, Windows SDK 10.0.26100.0 and `vcvars64.bat` exist |
 | Android Studio | Installed at `E:/Android/Android Studio/bin/studio64.exe`; version not checked |
-| Android SDK / adb | No SDK or `platform-tools/adb.exe` found at checked C:, D: or E: SDK paths; no Android SDK environment variable is set. Android Studio alone is not a usable UE packaging toolchain. |
+| Android SDK / adb | No SDK, `platform-tools/adb.exe` or Android SDK environment variable found. Unreal Android target attempt confirms SDK validation failure: `Sdk: not found. Required version r27c.` Android Studio alone is not a usable UE packaging toolchain. |
 | Java | Temurin OpenJDK 21.0.13.1 at `D:/Java/jdk-21/bin/java.exe`; matches the UE 5.8 Android Java major version |
 | Blender | Blender 5.2 installed at `F:/Program Files/Blender Foundation/Blender 5.2/blender.exe` |
 | Blender MCP | No local Blender MCP connector/tool is exposed in this session. Local Blender Python remains available as a fallback. |

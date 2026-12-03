@@ -1,0 +1,210 @@
+#include "IFMobileHUD.h"
+
+#include "IFPlayableCharacter.h"
+#include "Components/Border.h"
+#include "Components/Button.h"
+#include "Components/CanvasPanel.h"
+#include "Components/CanvasPanelSlot.h"
+#include "Components/ProgressBar.h"
+#include "Components/SafeZone.h"
+#include "Components/TextBlock.h"
+#include "Components/Widget.h"
+#include "Blueprint/WidgetTree.h"
+
+void UIFMobileHUD::NativeConstruct()
+{
+	Super::NativeConstruct();
+	if (!WidgetTree->RootWidget) BuildLayout();
+	if (ActionButtons.Num() >= 8)
+	{
+		ActionButtons[0]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnLightPressed);
+		ActionButtons[1]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnHeavyPressed);
+		ActionButtons[2]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnDodgePressed);
+		ActionButtons[3]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnSprintPressed);
+		ActionButtons[3]->OnReleased.AddDynamic(this, &UIFMobileHUD::OnSprintReleased);
+		ActionButtons[4]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnLockPressed);
+		ActionButtons[5]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnCastPressed);
+		ActionButtons[6]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnConsumePressed);
+		ActionButtons[7]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnCultivatePressed);
+	}
+	SetIsFocusable(false);
+}
+
+void UIFMobileHUD::BuildLayout()
+{
+	RootCanvas = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("MobileHUDCanvas"));
+	WidgetTree->RootWidget = RootCanvas;
+
+	USafeZone* SafeZone = WidgetTree->ConstructWidget<USafeZone>(USafeZone::StaticClass(), TEXT("GameplaySafeZone"));
+	RootCanvas->AddChild(SafeZone);
+	UCanvasPanelSlot* SafeSlot = Cast<UCanvasPanelSlot>(SafeZone->Slot);
+	if (SafeSlot)
+	{
+		SafeSlot->SetAnchors(FAnchors(0.0f, 0.0f, 1.0f, 1.0f));
+		SafeSlot->SetOffsets(FMargin(8.0f));
+	}
+
+	GameplayCanvas = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("SafeGameplayCanvas"));
+	SafeZone->AddChild(GameplayCanvas);
+
+	HealthLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("HealthLabel"));
+	HealthLabel->SetText(FText::FromString(TEXT("VITALITY 100 / 100")));
+	HealthLabel->SetColorAndOpacity(FSlateColor(FLinearColor(1.0f, 0.88f, 0.69f)));
+	HealthLabel->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 20, FName("Bold")));
+	UCanvasPanelSlot* HealthTextSlot = GameplayCanvas->AddChildToCanvas(HealthLabel);
+	HealthTextSlot->SetAnchors(FAnchors(0.0f, 0.0f, 0.0f, 0.0f));
+	HealthTextSlot->SetPosition(FVector2D(32.0f, 24.0f));
+	HealthTextSlot->SetSize(FVector2D(250.0f, 28.0f));
+
+	HealthBar = WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(), TEXT("HealthBar"));
+	HealthBar->SetPercent(1.0f);
+	HealthBar->SetFillColorAndOpacity(FLinearColor(0.78f, 0.16f, 0.12f));
+	UCanvasPanelSlot* HealthSlot = GameplayCanvas->AddChildToCanvas(HealthBar);
+	HealthSlot->SetAnchors(FAnchors(0.0f, 0.0f, 0.0f, 0.0f));
+	HealthSlot->SetPosition(FVector2D(32.0f, 55.0f));
+	HealthSlot->SetSize(FVector2D(240.0f, 14.0f));
+
+	CultivateLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("CultivateCount"));
+	CultivateLabel->SetText(FText::FromString(TEXT("SANCTUARY SEEDS  0")));
+	CultivateLabel->SetJustification(ETextJustify::Right);
+	CultivateLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.76f, 0.91f, 0.68f)));
+	CultivateLabel->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 18, FName("Bold")));
+	UCanvasPanelSlot* CountSlot = GameplayCanvas->AddChildToCanvas(CultivateLabel);
+	CountSlot->SetAnchors(FAnchors(1.0f, 0.0f, 1.0f, 0.0f));
+	CountSlot->SetAlignment(FVector2D(1.0f, 0.0f));
+	CountSlot->SetPosition(FVector2D(-32.0f, 24.0f));
+	CountSlot->SetSize(FVector2D(280.0f, 30.0f));
+
+	UTextBlock* MoveHint = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("MoveHint"));
+	MoveHint->SetText(FText::FromString(TEXT("TOUCH + DRAG TO MOVE     DRAG RIGHT SIDE TO LOOK")));
+	MoveHint->SetColorAndOpacity(FSlateColor(FLinearColor(0.78f, 0.78f, 0.78f, 0.72f)));
+	MoveHint->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 13));
+	UCanvasPanelSlot* HintSlot = GameplayCanvas->AddChildToCanvas(MoveHint);
+	HintSlot->SetAnchors(FAnchors(0.0f, 1.0f, 0.0f, 1.0f));
+	HintSlot->SetAlignment(FVector2D(0.0f, 1.0f));
+	HintSlot->SetPosition(FVector2D(32.0f, -24.0f));
+	HintSlot->SetSize(FVector2D(390.0f, 24.0f));
+	MoveHint->SetVisibility(ESlateVisibility::HitTestInvisible);
+
+	const FLinearColor CombatColor(0.17f, 0.12f, 0.15f, 0.88f);
+	const FLinearColor ElementColor(0.12f, 0.25f, 0.29f, 0.90f);
+	const FLinearColor ChoiceColor(0.20f, 0.24f, 0.15f, 0.90f);
+	MakeActionButton(FText::FromString(TEXT("LIGHT")), FVector2D(-284.0f, -128.0f), CombatColor);
+	MakeActionButton(FText::FromString(TEXT("HEAVY")), FVector2D(-190.0f, -128.0f), CombatColor);
+	MakeActionButton(FText::FromString(TEXT("DODGE")), FVector2D(-96.0f, -128.0f), CombatColor);
+	MakeActionButton(FText::FromString(TEXT("SPRINT")), FVector2D(-284.0f, -218.0f), CombatColor);
+	MakeActionButton(FText::FromString(TEXT("LOCK")), FVector2D(-190.0f, -218.0f), CombatColor);
+	MakeActionButton(FText::FromString(TEXT("CAST")), FVector2D(-96.0f, -218.0f), ElementColor);
+	MakeActionButton(FText::FromString(TEXT("CONSUME")), FVector2D(-190.0f, -38.0f), ChoiceColor);
+	MakeActionButton(FText::FromString(TEXT("CULTIVATE")), FVector2D(-96.0f, -38.0f), ChoiceColor);
+}
+
+UButton* UIFMobileHUD::MakeActionButton(const FText& Label, FVector2D Position, FLinearColor Color)
+{
+	UButton* Button = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass());
+	Button->SetBackgroundColor(Color);
+	Button->SetClickMethod(EButtonClickMethod::MouseDown);
+	Button->SetTouchMethod(EButtonTouchMethod::Down);
+	UTextBlock* Text = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
+	Text->SetText(Label);
+	Text->SetJustification(ETextJustify::Center);
+	Text->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+	Text->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 14, FName("Bold")));
+	Button->AddChild(Text);
+	UCanvasPanelSlot* ButtonSlot = GameplayCanvas->AddChildToCanvas(Button);
+	if (ButtonSlot)
+	{
+		ButtonSlot->SetAnchors(FAnchors(1.0f, 1.0f, 1.0f, 1.0f));
+		ButtonSlot->SetAlignment(FVector2D(1.0f, 1.0f));
+		ButtonSlot->SetPosition(Position);
+		ButtonSlot->SetSize(FVector2D(82.0f, 76.0f));
+	}
+	ActionButtons.Add(Button);
+	return Button;
+}
+
+AIFPlayableCharacter* UIFMobileHUD::GetPlayerCharacter() const
+{
+	return Cast<AIFPlayableCharacter>(GetOwningPlayerPawn());
+}
+
+void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
+{
+	Super::NativeTick(MyGeometry, InDeltaTime);
+	if (AIFPlayableCharacter* Character = GetPlayerCharacter())
+	{
+		const float Health = FMath::Clamp(Character->GetPrototypeHealth(), 0.0f, 100.0f);
+		HealthBar->SetPercent(Health / 100.0f);
+		HealthLabel->SetText(FText::FromString(FString::Printf(TEXT("VITALITY  %.0f / 100"), Health)));
+		CultivateLabel->SetText(FText::FromString(FString::Printf(TEXT("SANCTUARY SEEDS  %d"), Character->GetCultivatedResources())));
+		if (MovePointer != INDEX_NONE) Character->ApplyTouchMove(MoveInput);
+	}
+}
+
+FReply UIFMobileHUD::NativeOnTouchStarted(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent)
+{
+	const FVector2D Local = InGeometry.AbsoluteToLocal(InGestureEvent.GetScreenSpacePosition());
+	const FVector2D Size = InGeometry.GetLocalSize();
+	const int32 Pointer = InGestureEvent.GetPointerIndex();
+	if (Local.X < Size.X * 0.46f && Local.Y > Size.Y * 0.28f && MovePointer == INDEX_NONE)
+	{
+		MovePointer = Pointer;
+		MoveOrigin = Local;
+		MoveInput = FVector2D::ZeroVector;
+		return FReply::Handled().CaptureMouse(GetCachedWidget().ToSharedRef());
+	}
+	if (Local.X > Size.X * 0.50f && Local.Y < Size.Y * 0.70f && LookPointer == INDEX_NONE)
+	{
+		LookPointer = Pointer;
+		LastLookPosition = Local;
+		return FReply::Handled().CaptureMouse(GetCachedWidget().ToSharedRef());
+	}
+	return Super::NativeOnTouchStarted(InGeometry, InGestureEvent);
+}
+
+FReply UIFMobileHUD::NativeOnTouchMoved(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent)
+{
+	const FVector2D Local = InGeometry.AbsoluteToLocal(InGestureEvent.GetScreenSpacePosition());
+	const int32 Pointer = InGestureEvent.GetPointerIndex();
+	if (Pointer == MovePointer)
+	{
+		FVector2D Delta = (Local - MoveOrigin) / StickRadius;
+		Delta = Delta.GetClampedToMaxSize(1.0f);
+		MoveInput = FVector2D(Delta.X, -Delta.Y);
+		return FReply::Handled();
+	}
+	if (Pointer == LookPointer)
+	{
+		if (AIFPlayableCharacter* Character = GetPlayerCharacter()) Character->ApplyTouchLook(Local - LastLookPosition);
+		LastLookPosition = Local;
+		return FReply::Handled();
+	}
+	return Super::NativeOnTouchMoved(InGeometry, InGestureEvent);
+}
+
+FReply UIFMobileHUD::NativeOnTouchEnded(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent)
+{
+	const int32 Pointer = InGestureEvent.GetPointerIndex();
+	if (Pointer == MovePointer)
+	{
+		MovePointer = INDEX_NONE;
+		MoveInput = FVector2D::ZeroVector;
+		return FReply::Handled().ReleaseMouseCapture();
+	}
+	if (Pointer == LookPointer)
+	{
+		LookPointer = INDEX_NONE;
+		return FReply::Handled().ReleaseMouseCapture();
+	}
+	return Super::NativeOnTouchEnded(InGeometry, InGestureEvent);
+}
+
+void UIFMobileHUD::OnLightPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->LightAttack(); }
+void UIFMobileHUD::OnHeavyPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->HeavyAttack(); }
+void UIFMobileHUD::OnDodgePressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->Dodge(); }
+void UIFMobileHUD::OnSprintPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->StartSprint(); }
+void UIFMobileHUD::OnSprintReleased() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->StopSprint(); }
+void UIFMobileHUD::OnLockPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->ToggleLockOn(); }
+void UIFMobileHUD::OnCastPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->CastResource(); }
+void UIFMobileHUD::OnConsumePressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->ConsumeResource(); }
+void UIFMobileHUD::OnCultivatePressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->CultivateResource(); }

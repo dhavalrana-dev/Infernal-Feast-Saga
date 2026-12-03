@@ -22,6 +22,8 @@ Main menu, character/expedition selection, gameplay HUD, pause, settings, invent
 
 Landscape only until a separate portrait camera/UI design exists. Support left-handed control layout, remappable touch positions, adjustable stick/action sizing, safe areas for 16:9 through tall phones and tablets, scalable text, subtitles, screen shake and reduced motion controls. Critical combat cues must not rely on color or sound alone. Pause and resume without losing the current encounter state where safe.
 
+Graybox implementation: native UMG currently provides a left-side drag movement zone, right-side drag camera control, light/heavy/dodge/sprint/lock-on/Cast/Consume/Cultivate buttons, and a safe-zone vitality/progression display. This is a functional prototype layout, not a final art pass; verify safe areas, multitouch and hit sizes on Android hardware before accepting it.
+
 ## Motion and feedback
 
 Short transitions with reduced-motion mode. Reserve hit-stop for confirmed impact and avoid freezing saves/timers/navigation. Camera impulses are brief and adjustable. Target clear touch hit areas, prompt readable icons and avoid dense small text over gameplay.

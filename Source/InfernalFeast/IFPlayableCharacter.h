@@ -18,6 +18,10 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	void ReceivePrototypeHit(float Damage);
 	void ApplyPrototypeHealing(float Amount);
+	void ApplyTouchMove(FVector2D StickInput);
+	void ApplyTouchLook(FVector2D LookDelta);
+	float GetPrototypeHealth() const { return Health; }
+	int32 GetCultivatedResources() const { return CultivatedResources; }
 
 protected:
 	virtual void BeginPlay() override;
@@ -30,6 +34,7 @@ protected:
 	void Dodge();
 	void StartSprint();
 	void StopSprint();
+	void EnsureMobileHUD();
 	void ToggleLockOn();
 	void CastResource();
 	void ConsumeResource();
@@ -46,6 +51,7 @@ protected:
 	float Health = 100.0f;
 
 private:
+	friend class UIFMobileHUD;
 	TWeakObjectPtr<class AIFTrainingEnemy> LockedTarget;
 	UPROPERTY(Transient)
 	TObjectPtr<class UInputMappingContext> PrototypeMappingContext;
@@ -56,4 +62,6 @@ private:
 	float DodgeCooldown = 0.0f;
 	float WalkSpeed = 430.0f;
 	float SprintSpeed = 650.0f;
+	UPROPERTY(Transient)
+	TObjectPtr<class UIFMobileHUD> MobileHUD;
 };

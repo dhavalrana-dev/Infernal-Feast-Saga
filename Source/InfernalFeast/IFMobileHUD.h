@@ -1,0 +1,50 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Blueprint/UserWidget.h"
+#include "IFMobileHUD.generated.h"
+
+struct FGeometry;
+struct FPointerEvent;
+
+UCLASS()
+class INFERNALFEAST_API UIFMobileHUD : public UUserWidget
+{
+	GENERATED_BODY()
+
+public:
+	virtual void NativeConstruct() override;
+	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
+	virtual FReply NativeOnTouchStarted(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent) override;
+	virtual FReply NativeOnTouchMoved(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent) override;
+	virtual FReply NativeOnTouchEnded(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent) override;
+
+private:
+	void BuildLayout();
+	class UButton* MakeActionButton(const FText& Label, FVector2D Position, FLinearColor Color);
+	class AIFPlayableCharacter* GetPlayerCharacter() const;
+
+	UFUNCTION() void OnLightPressed();
+	UFUNCTION() void OnHeavyPressed();
+	UFUNCTION() void OnDodgePressed();
+	UFUNCTION() void OnSprintPressed();
+	UFUNCTION() void OnSprintReleased();
+	UFUNCTION() void OnLockPressed();
+	UFUNCTION() void OnCastPressed();
+	UFUNCTION() void OnConsumePressed();
+	UFUNCTION() void OnCultivatePressed();
+
+	UPROPERTY(Transient) TObjectPtr<class UCanvasPanel> RootCanvas;
+	UPROPERTY(Transient) TObjectPtr<class UCanvasPanel> GameplayCanvas;
+	UPROPERTY(Transient) TObjectPtr<class UProgressBar> HealthBar;
+	UPROPERTY(Transient) TObjectPtr<class UTextBlock> HealthLabel;
+	UPROPERTY(Transient) TObjectPtr<class UTextBlock> CultivateLabel;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UButton>> ActionButtons;
+
+	int32 MovePointer = INDEX_NONE;
+	int32 LookPointer = INDEX_NONE;
+	FVector2D MoveOrigin = FVector2D::ZeroVector;
+	FVector2D LastLookPosition = FVector2D::ZeroVector;
+	FVector2D MoveInput = FVector2D::ZeroVector;
+	float StickRadius = 105.0f;
+};
