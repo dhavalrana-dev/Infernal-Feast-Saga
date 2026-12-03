@@ -24,7 +24,8 @@ void AIFGrayboxGameMode::BeginPlay()
 
 AActor* AIFGrayboxGameMode::ChoosePlayerStart_Implementation(AController* Player)
 {
-	for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It) return *It;
+	TActorIterator<APlayerStart> StartIt(GetWorld());
+	if (StartIt) return *StartIt;
 	return GetWorld()->SpawnActor<APlayerStart>(APlayerStart::StaticClass(), FVector(0, 0, 115), FRotator::ZeroRotator);
 }
 

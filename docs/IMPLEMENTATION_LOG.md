@@ -24,7 +24,7 @@ Phase 0 complete for the local C++ project and documentation foundation; Phase 1
 - Build: `Build.bat InfernalFeast Win64 Development -project=... -WaitMutex -NoHotReloadFromIDE` — succeeded; emits the same compiler-version caution.
 - Reaction milestone builds: Editor and standalone Win64 targets both compile after adding the config-backed reaction resolver. Headless Editor game startup loaded `/Game/Maps/L_Graybox`, brought the world up with `IFGrayboxGameMode`, and shut down cleanly. This verifies map/GameMode startup only; config values and reaction input sequences still need runtime validation.
 - Enhanced Input milestone builds: Editor and standalone Win64 targets compile. Headless Editor game startup still loaded `/Game/Maps/L_Graybox` with `IFGrayboxGameMode`; this confirms startup after the input conversion, not actual key/button response.
-- Touch HUD milestone: Editor and standalone Win64 targets compile with UMG. Android build attempt failed SDK validation with `Sdk: not found. Required version r27c.` Android package creation and device validation remain blocked.
+- Touch HUD milestone: Editor and standalone Win64 targets compile with UMG. The initial Android attempt preceded discovery of the non-standard SDK path and failed SDK validation; Android compile/package and current emulator runtime results are recorded below.
 - Runtime input/combat/resource interactions: pending manual validation.
 - Device performance: not measured.
 
@@ -34,8 +34,27 @@ The prototype references built-in Unreal BasicShapes. No external asset was acqu
 
 ### Blockers
 
-Android Studio is installed, but Android SDK/NDK and adb were not found in the initial audit; Android packaging remains blocked until the supported SDK 35/NDK r27c/JDK 21 toolchain is configured. Blender 5.2 is installed, but the local Blender MCP connector and a physical Android target were unavailable. MSVC 14.51 is newer than the engine's preferred compiler; the editor target compiled successfully with it.
+The initial environment audit missed Android SDK/NDK and adb on F:, but that blocker has since been cleared as recorded below. Blender 5.2 is installed, but the local Blender MCP connector and a physical Android target were unavailable. MSVC 14.51 is newer than the engine's preferred compiler; the editor target compiled successfully with it.
 
 ### Next milestone
 
-Configure the supported Android SDK/NDK toolchain, build and install a landscape Android package, then validate touch movement/camera, action buttons, safe areas, combat, reactions and the resource choices on a connected device.
+Validate startup on a supported Android device, then check touch movement/camera, action buttons, safe areas, combat, reactions and resource choices.
+
+## 2026-12-03 — Android toolchain, package and emulator smoke
+
+### Completed
+
+- Located the installed Android SDK at `F:/Android/Sdk`, Java 21 at `D:/Java/jdk-21` and NDK r28c at `F:/Android/Sdk/ndk/28.2.13676358`.
+- Fixed an Android `-Werror` iterator warning in `IFGrayboxGameMode.cpp`.
+- Compiled the Android arm64 target with SDK Platform 36 / Build Tools 36.0.0. Added `Scripts/BuildAndroid.ps1` to set process-local tool paths, compile the Android target, cook, stage, package and archive APK+OBB.
+- Built and archived `Artifacts/Android/InfernalFeast-arm64.apk` and `main.1.com.YourCompany.InfernalFeast.obb`. Both install successfully on the Pixel_10_Pro_XL AVD.
+
+### Runtime result
+
+- The first compile-only APK correctly failed because it had no cooked project data. After cooking and packaging the OBB, the descriptor-file error disappeared.
+- The packaged app initializes Android and Vulkan, then UE 5.8.4 exits on `Assertion failed: PSO->VulkanPipeline == 0` in `VulkanPipeline.cpp:2133`, before `/Game/Maps/L_Graybox` loads. The AVD reports OpenGL ES 3.1; UE's OpenGL fallback requires ES 3.2 or newer. No touch HUD or combat behavior has been verified.
+- A project-level attempt to disable the chunked Vulkan PSO cache did not produce a confirmed playable screen and was reverted. The project retains Unreal's default setting.
+
+### Current status
+
+P1.4 Android compile/package is complete. P1.5 is pending a supported runtime target and remains blocked on the tested AVD's Vulkan startup failure. A physical-device run is required before accepting mobile gameplay behavior or performance.

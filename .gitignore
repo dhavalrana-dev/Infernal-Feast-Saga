@@ -15,10 +15,12 @@ Saved/
 *.VC.opendb
 
 # Build output
+Build/
 *.apk
 *.aab
 *.ipa
 *.obb
+Artifacts/Android/
 
 # Blender backups and transient exports
 *.blend1

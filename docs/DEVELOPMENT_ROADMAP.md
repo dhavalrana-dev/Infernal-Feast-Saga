@@ -15,8 +15,8 @@ Deliver the first Android-first playable loop in the graybox arena. Desktop targ
 | P1.1 Graybox movement, melee, dodge, throwable resources and pair reactions | Implemented; runtime checks pending | Editor and Win64 targets compile; test movement, combat and reactions after a device/emulator is available. |
 | P1.2 Enhanced Input desktop/gamepad context | Implemented; hands-on check pending | Runtime context is compiled. Keep as a development/controller path, not the mobile acceptance path. |
 | P1.3 Landscape touch HUD and touch zones | Implemented in native UMG; Android validation pending | HUD has safe-zone health/progression, left drag movement, right drag camera and action buttons. Check layout, multitouch, response and safe areas on Android. |
-| P1.4 Android toolchain and first package | Blocked | UE build reports Android SDK missing and requires NDK r27c. Configure SDK Platform 35, Build Tools 35.0.1, NDK r27c, command-line tools and adb, then package. |
-| P1.5 Mobile combat usability and phase gate | Pending P1.4 | Validate movement/camera, combat, reactions, resource choices, suspension/restart and stable performance on a supported device. |
+| P1.4 Android toolchain and first package | Complete | Android arm64 target compiled with SDK Platform 36, Build Tools 36.0.0, NDK r28c and Java 21. Full cooked APK+OBB archived to `Artifacts/Android`; repeatable command is `Scripts/BuildAndroid.ps1`. |
+| P1.5 Mobile combat usability and phase gate | Blocked on a supported runtime target | Package installs on the Pixel_10_Pro_XL AVD, but UE 5.8.4 asserts in Vulkan pipeline initialization before the graybox map loads. The AVD's OpenGL ES 3.1 fallback is unsupported by this engine. Retest on a supported physical Android device, then validate touch/combat behavior. |
 
 **Gate:** repeatable Android playable loop, readable touch combat, controlled throws, three distinct resource choices, touch usability and at least one device run. Phase 2 begins only after this gate passes.
 
@@ -54,4 +54,4 @@ Brand/trademark review, current store policy, license audit, signed release, pri
 
 ## Current checkpoint
 
-UE 5.8.4, VS Build Tools 18/MSVC 14.51, Android Studio on E:, Java 21 and Blender 5.2 on F: are available. Editor and Win64 Game targets compile with the native UMG touch HUD. The project-owned `/Game/Maps/L_Graybox` loads in Editor game mode and selects `IFGrayboxGameMode`. Android build attempt fails SDK validation (`Sdk: not found. Required version r27c.`); SDK Platform/Build Tools, NDK and adb are not available, so packaging and device testing are blocked. Desktop interaction remains a development aid only; Android touch and combat checks are pending. No local Blender MCP connector was exposed.
+UE 5.8.4, VS Build Tools 18/MSVC 14.51, Android Studio, SDK/adb on F:, Java 21 and Blender 5.2 are available. Editor and Win64 Game targets compile with the native UMG touch HUD. The project-owned `/Game/Maps/L_Graybox` loads in Editor game mode and selects `IFGrayboxGameMode`. Android arm64 compilation and full cooked APK+OBB packaging succeed. Emulator startup currently fails in Vulkan RHI before map load; Android touch, combat and physical-device checks remain pending. No local Blender MCP connector was exposed.
