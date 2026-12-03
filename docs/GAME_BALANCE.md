@@ -12,6 +12,7 @@ These values are prototype starting points only. Tune through controlled playtes
 | Dodge impulse / recovery gate | 720 / 0.85 s | Prototype feel only; no i-frame implementation yet |
 | Resource interaction radius | 330 cm | Makes nearby choice testable |
 | Resource launch impulse | 1250 | Tune for stable, controllable mobile physics |
+| Reaction pair rules | 5 configured pairs | Graybox area damage/stun; Root Snare also heals 14; values and config loading require gameplay validation |
 | Slice session length | 10–15 min target | New AAA-inspired vertical-slice brief |
 
 Next pass should capture time-to-kill, hit/miss rate, dodge success, camera comfort, object throw repeatability, and whether Consume/Cast/Cultivate produce different player decisions. Rebalance against touch input and entry-device performance.

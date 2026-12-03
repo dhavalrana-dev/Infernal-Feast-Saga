@@ -13,13 +13,14 @@ Phase 0 complete for the local C++ project and documentation foundation; Phase 1
 - Created first graybox classes for third-person movement/camera, light/heavy attacks, dodge, camera-assisted lock-on, chasing training enemy, throwable elemental resource with a hit callback, three-way resource choice and runtime arena geometry.
 - Authored `Content/Maps/L_Graybox.umap` with a PlayerStart using the Editor Python commandlet; set it as the editor and game default map. The GameMode spawns the graybox arena, enemy and resource actors on start.
 - Added desktop prototype input mappings and Unreal ignore rules.
+- Added configurable Ember/Bloom, Tide/Spark, Tide/Bloom, Ember/Tide and Ember/Spark reaction rules. Reactions currently apply prototype area damage/stun; Root Snare also heals the casting player. This is graybox functionality, with visuals, balancing, and hands-on validation still pending.
 - Initialized Git and pushed the initial README-only commit to `https://github.com/dhavalrana-dev/Infernal-Feast-Saga.git`.
 
 ### Build and tests
 
 - Build: `Build.bat InfernalFeastEditor Win64 Development -project=... -WaitMutex -NoHotReloadFromIDE` — succeeded with UE 5.8.4 and MSVC 14.51. First run exposed target build-setting mismatch and C++ superclass/type errors; fixed, then rebuild passed. MSVC is newer than UE's preferred 14.50 and emitted a caution.
 - Build: `Build.bat InfernalFeast Win64 Development -project=... -WaitMutex -NoHotReloadFromIDE` — succeeded; emits the same compiler-version caution.
-- Startup smoke: UnrealEditor `-game -nullrhi -unattended` loaded `/Game/Maps/L_Graybox`, selected `IFGrayboxGameMode`, and brought the world up for play. This verifies map/GameMode startup, not player input or gameplay interaction.
+- Reaction milestone builds: Editor and standalone Win64 targets both compile after adding the config-backed reaction resolver. Headless Editor game startup loaded `/Game/Maps/L_Graybox`, brought the world up with `IFGrayboxGameMode`, and shut down cleanly. This verifies map/GameMode startup only; config values and reaction input sequences still need runtime validation.
 - Runtime input/combat/resource interactions: pending manual validation.
 - Device performance: not measured.
 
@@ -29,7 +30,7 @@ The prototype references built-in Unreal BasicShapes. No external asset was acqu
 
 ### Blockers
 
-Android SDK/Studio, adb, Blender/MCP and a physical Android target were not found in the initial audit. MSVC 14.51 is detected but newer than the engine's preferred compiler; the editor target compiled successfully with it. Android packaging remains blocked by missing SDK/NDK.
+Android Studio is installed, but Android SDK/NDK and adb were not found in the initial audit; Android packaging remains blocked until the supported SDK 35/NDK r27c/JDK 21 toolchain is configured. Blender 5.2 is installed, but the local Blender MCP connector and a physical Android target were unavailable. MSVC 14.51 is newer than the engine's preferred compiler; the editor target compiled successfully with it.
 
 ### Next milestone
 

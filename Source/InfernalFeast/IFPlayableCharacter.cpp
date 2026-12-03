@@ -166,7 +166,7 @@ AIFElementalResource* AIFPlayableCharacter::FindNearbyResource() const
 
 void AIFPlayableCharacter::CastResource()
 {
-	if (AIFElementalResource* Resource = FindNearbyResource()) Resource->Launch(GetActorForwardVector() + FVector(0, 0, 0.22f), 1250.0f);
+	if (AIFElementalResource* Resource = FindNearbyResource()) Resource->Launch(GetActorForwardVector() + FVector(0, 0, 0.22f), 1250.0f, this);
 }
 
 void AIFPlayableCharacter::ConsumeResource()
@@ -191,4 +191,9 @@ void AIFPlayableCharacter::ReceivePrototypeHit(float Damage)
 {
 	Health = FMath::Max(0.0f, Health - Damage);
 	if (Health <= 0.0f) { Health = 100.0f; SetActorLocation(FVector(0, 0, 110)); }
+}
+
+void AIFPlayableCharacter::ApplyPrototypeHealing(float Amount)
+{
+	Health = FMath::Clamp(Health + FMath::Max(0.0f, Amount), 0.0f, 100.0f);
 }

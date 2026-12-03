@@ -14,6 +14,7 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	void ReceivePrototypeHit(float Damage);
+	void ApplyPrototypeHealing(float Amount);
 
 protected:
 	virtual void BeginPlay() override;

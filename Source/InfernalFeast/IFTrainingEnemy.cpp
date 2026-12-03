@@ -1,7 +1,9 @@
 #include "IFTrainingEnemy.h"
 #include "IFPlayableCharacter.h"
+#include "IFElementReactionSettings.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -40,6 +42,11 @@ void AIFTrainingEnemy::BeginPlay()
 void AIFTrainingEnemy::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (StunRemaining > 0.0f)
+	{
+		StunRemaining = FMath::Max(0.0f, StunRemaining - DeltaSeconds);
+		return;
+	}
 	AttackCooldown = FMath::Max(0.0f, AttackCooldown - DeltaSeconds);
 	AIFPlayableCharacter* Player = Cast<AIFPlayableCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
 	if (!Player) return;
@@ -61,4 +68,37 @@ void AIFTrainingEnemy::ReceivePrototypeHit(float Damage)
 {
 	CurrentHealth -= FMath::Max(0.0f, Damage);
 	if (CurrentHealth <= 0.0f) Destroy();
+}
+
+void AIFTrainingEnemy::ApplyPrototypeStun(float Seconds)
+{
+	StunRemaining = FMath::Max(StunRemaining, Seconds);
+	if (GetCharacterMovement()) GetCharacterMovement()->StopMovementImmediately();
+}
+
+void AIFTrainingEnemy::ApplyElement(EIFElement Element, AIFPlayableCharacter* Source)
+{
+	if (bHasLastElement && LastElement != Element)
+	{
+		const UIFElementReactionSettings* Settings = GetDefault<UIFElementReactionSettings>();
+		const FElementReactionRule* Rule = Settings ? Settings->FindReaction(LastElement, Element) : nullptr;
+		if (Rule)
+		{
+			TArray<AActor*> NearbyActors;
+			UGameplayStatics::GetAllActorsOfClass(this, AIFTrainingEnemy::StaticClass(), NearbyActors);
+			for (AActor* Actor : NearbyActors)
+			{
+				AIFTrainingEnemy* Other = Cast<AIFTrainingEnemy>(Actor);
+				if (!Other || Other->IsActorBeingDestroyed() || FVector::DistSquared(GetActorLocation(), Other->GetActorLocation()) > FMath::Square(Rule->Radius)) continue;
+				Other->ReceivePrototypeHit(Rule->Damage);
+				Other->ApplyPrototypeStun(Rule->StunSeconds);
+			}
+			if (Source && Rule->PlayerHeal > 0.0f) Source->ApplyPrototypeHealing(Rule->PlayerHeal);
+			UE_LOG(LogTemp, Log, TEXT("Element reaction %d triggered for %s"), static_cast<int32>(Rule->Kind), *GetName());
+			bHasLastElement = false;
+			return;
+		}
+	}
+	LastElement = Element;
+	bHasLastElement = true;
 }

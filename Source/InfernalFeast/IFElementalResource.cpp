@@ -1,5 +1,6 @@
 #include "IFElementalResource.h"
 #include "IFTrainingEnemy.h"
+#include "IFPlayableCharacter.h"
 #include "Components/StaticMeshComponent.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -38,12 +39,19 @@ void AIFElementalResource::Launch(FVector Direction, float Strength)
 	OrbMesh->AddImpulse(Direction.GetSafeNormal() * Strength, NAME_None, true);
 }
 
+void AIFElementalResource::Launch(FVector Direction, float Strength, APawn* Source)
+{
+	SetInstigator(Source);
+	Launch(Direction, Strength);
+}
+
 void AIFElementalResource::HandleHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
 {
 	if (bHasDamagedTarget) return;
 	if (AIFTrainingEnemy* Enemy = Cast<AIFTrainingEnemy>(OtherActor))
 	{
 		Enemy->ReceivePrototypeHit(24.0f);
+		Enemy->ApplyElement(Element, Cast<AIFPlayableCharacter>(GetInstigator()));
 		bHasDamagedTarget = true;
 	}
 }

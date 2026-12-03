@@ -2,13 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "IFElementTypes.h"
 #include "IFElementalResource.generated.h"
-
-UENUM(BlueprintType)
-enum class EIFElement : uint8
-{
-	Ember, Tide, Bloom, Spark
-};
 
 UCLASS()
 class INFERNALFEAST_API AIFElementalResource : public AActor
@@ -19,6 +14,7 @@ public:
 	AIFElementalResource();
 	virtual void BeginPlay() override;
 	void Launch(FVector Direction, float Strength);
+	void Launch(FVector Direction, float Strength, APawn* Source);
 	EIFElement GetElement() const { return Element; }
 
 protected:

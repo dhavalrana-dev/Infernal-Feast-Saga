@@ -5,7 +5,7 @@
 - Unreal Engine 5.8.4, C++ gameplay foundations and Blueprint presentation layer.
 - Android landscape is the first shipping target; desktop builds support fast iteration.
 - Mobile Forward rendering; no Nanite or Lumen dependency; baked lighting where practical.
-- Data-driven elements/reactions, Gameplay Tags, soft references and async loading as systems mature.
+- Config-backed pair reaction tuning in the graybox; migrate to validated Primary Data Assets as the content pipeline matures. Gameplay Tags, soft references and async loading remain future architecture.
 - Evaluate Gameplay Ability System only when the ability/attribute/effect requirements justify the added setup. The present greybox does not depend on GAS.
 
 ## Runtime modules
@@ -18,7 +18,7 @@ Use Enhanced Input for the production input mapping contexts and separate deskto
 
 ## Physics and interaction
 
-Use a small set of collision channels, low-count active physics objects, bounded mass/speed and explicit launch impulses. Resource objects are gameplay actors with data-defined element identity and a stable interaction state. Reactions resolve through a central rule table/event, not a growing set of per-actor class checks. Pool only after profiling shows spawn/GC cost warrants it.
+Use a small set of collision channels, low-count active physics objects, bounded mass/speed and explicit launch impulses. Resource objects are gameplay actors with element identity and a stable interaction state. The prototype reaction resolver reads symmetric element pairs from `UIFElementReactionSettings` in `DefaultGame.ini`, then applies area damage/stun; the rules need runtime/editor validation and presentation hooks. Pool only after profiling shows spawn/GC cost warrants it.
 
 ## Content and loading
 

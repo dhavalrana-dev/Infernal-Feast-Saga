@@ -34,7 +34,7 @@ Resources remain authored data: family, mass/launch profile, reaction tags, cons
 | Bloom | Rooting, healing, area control | Grows marked roots and restores living nodes |
 | Spark | Stun, chaining, precision | Conducts through authored wet/metallic fantasy materials |
 
-Initial reaction hypotheses: Ember + Bloom spreads controlled flame; Tide + Spark chains; Tide + Bloom heals/grows; Ember + Tide creates steam concealment; Spark + Ember bursts. Reactions should be defined in data, capped for mobile cost, and tested for clarity and accessibility.
+Initial reaction hypotheses: Ember + Bloom (Wildfire), Tide + Spark (Conductive Arc), Tide + Bloom (Root Snare), Ember + Tide (Steam Burst), and Ember + Spark (Volatile Burst). The graybox reads pair values from `DefaultGame.ini`; all five currently resolve as bounded area damage and stun, with Root Snare also healing the player. Unique chain, damage-over-time, concealment, and VFX/audio behaviors are future work, not implemented yet. Tune and validate clarity/accessibility before treating these as final designs.
 
 ## Region one: Luminous Wilds
 
