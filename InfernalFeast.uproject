@@ -1,0 +1,12 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "Games",
+	"Description": "Infernal Feast Saga: mobile third-person action RPG prototype.",
+	"Modules": [{"Name": "InfernalFeast", "Type": "Runtime", "LoadingPhase": "Default"}],
+	"Plugins": [
+		{"Name": "EnhancedInput", "Enabled": true},
+		{"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"]},
+		{"Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"]}
+	]
+}

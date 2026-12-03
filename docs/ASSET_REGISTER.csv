@@ -1,0 +1,5 @@
+Asset,Category,Source,License,Verified On,Modifications,Project Path,Status,Notes
+UE BasicShapes Cube,Prototype geometry,Unreal Engine 5.8.4 engine content,Engine license terms,2026-12-03,None,Engine content only,Prototype use,Floor/walls/graybox character
+UE BasicShapes Sphere,Prototype geometry,Unreal Engine 5.8.4 engine content,Engine license terms,2026-12-03,None,Engine content only,Prototype use,Resource and graybox head
+UE StarterContent material,Prototype material,Unreal Engine 5.8.4 engine content,Engine license terms,2026-12-03,Dynamic tint at runtime,Engine content only,Prototype use,Confirm material parameter behavior in editor
+L_Graybox,Level,Original project content,Project-owned,2026-12-03,Generated with Unreal Editor Python,Content/Maps/L_Graybox.umap,Prototype map,PlayerStart; arena pieces and test actors are spawned by the graybox GameMode

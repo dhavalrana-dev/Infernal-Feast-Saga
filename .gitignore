@@ -1,0 +1,33 @@
+# Unreal Engine generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+
+# IDE/user-local files
+*.sln
+*.suo
+*.user
+*.userprefs
+*.VC.db
+*.VC.opendb
+
+# Build output
+*.apk
+*.aab
+*.ipa
+*.obb
+
+# Blender backups and transient exports
+*.blend1
+*.blend2
+*.tmp
+
+# Local secrets and signing material
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+credentials.json
