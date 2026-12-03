@@ -8,7 +8,7 @@ Audit tools, establish isolated UE project and source control, write design/tech
 
 ## Phase 1 — Graybox combat prototype (active)
 
-Validate third-person movement/camera, targeting, dodge, melee, object manipulation and resource sacrifice in a small handcrafted arena. Add desktop bindings for iteration; then migrate to Enhanced Input and touch controls. Current prototype now supports five configurable two-element pair reactions; add reaction-specific presentation and validate the combat loop before advancing.
+Validate third-person movement/camera, targeting, dodge, melee, object manipulation and resource sacrifice in a small handcrafted arena. Keyboard/mouse and basic gamepad bindings now use an Enhanced Input context, including sprint; add a responsive touch HUD and validate on-device. Current prototype supports five configurable two-element pair reactions; add reaction-specific presentation and validate the combat loop before advancing.
 
 **Gate:** repeatable playable loop, readable combat, controlled throws and three clearly different resource choices; touch usability reviewed.
 

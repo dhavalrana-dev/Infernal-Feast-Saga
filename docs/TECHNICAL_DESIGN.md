@@ -14,7 +14,7 @@
 
 ## Controls and camera
 
-Use Enhanced Input for the production input mapping contexts and separate desktop and touch contexts. The current first pass uses legacy input mappings to keep the C++ graybox small; replace them with Enhanced Input before the touch HUD milestone. Camera follows a spring arm with collision and bounded lag. Lock-on selection and camera assist are separate systems so the player can disable or tune assistance.
+The graybox builds a runtime Enhanced Input mapping context for keyboard/mouse and basic gamepad bindings, including sprint. Replace the runtime prototype context with authored/configurable assets and add a separate responsive touch context/HUD before mobile usability testing. Camera follows a spring arm with collision and bounded lag. Lock-on selection and camera assist are separate systems so the player can disable or tune assistance.
 
 ## Physics and interaction
 

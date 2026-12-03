@@ -1,6 +1,13 @@
 #include "IFPlayableCharacter.h"
 #include "IFElementalResource.h"
 #include "IFTrainingEnemy.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+#include "InputModifiers.h"
+#include "Engine/LocalPlayer.h"
+#include "GameFramework/PlayerController.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/InputComponent.h"
@@ -49,6 +56,15 @@ AIFPlayableCharacter::AIFPlayableCharacter()
 
 void AIFPlayableCharacter::BeginPlay() { Super::BeginPlay(); }
 
+void AIFPlayableCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (PrototypeMappingContext && EnhancedInputSubsystem.IsValid())
+	{
+		EnhancedInputSubsystem->RemoveMappingContext(PrototypeMappingContext);
+	}
+	Super::EndPlay(EndPlayReason);
+}
+
 void AIFPlayableCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -68,21 +84,101 @@ void AIFPlayableCharacter::Tick(float DeltaSeconds)
 void AIFPlayableCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
-	PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &AIFPlayableCharacter::MoveForward);
-	PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AIFPlayableCharacter::MoveRight);
-	PlayerInputComponent->BindAxis(TEXT("Turn"), this, &AIFPlayableCharacter::Turn);
-	PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &AIFPlayableCharacter::LookUp);
-	PlayerInputComponent->BindAction(TEXT("LightAttack"), IE_Pressed, this, &AIFPlayableCharacter::LightAttack);
-	PlayerInputComponent->BindAction(TEXT("HeavyAttack"), IE_Pressed, this, &AIFPlayableCharacter::HeavyAttack);
-	PlayerInputComponent->BindAction(TEXT("Dodge"), IE_Pressed, this, &AIFPlayableCharacter::Dodge);
-	PlayerInputComponent->BindAction(TEXT("LockOn"), IE_Pressed, this, &AIFPlayableCharacter::ToggleLockOn);
-	PlayerInputComponent->BindAction(TEXT("Cast"), IE_Pressed, this, &AIFPlayableCharacter::CastResource);
-	PlayerInputComponent->BindAction(TEXT("Consume"), IE_Pressed, this, &AIFPlayableCharacter::ConsumeResource);
-	PlayerInputComponent->BindAction(TEXT("Cultivate"), IE_Pressed, this, &AIFPlayableCharacter::CultivateResource);
+	UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+	if (!EnhancedInput) return;
+
+	PrototypeMappingContext = NewObject<UInputMappingContext>(this, TEXT("IFPrototypeMappingContext"));
+	auto MakeAction = [this](const TCHAR* Name, EInputActionValueType ValueType)
+	{
+		UInputAction* Action = NewObject<UInputAction>(this, Name);
+		Action->ValueType = ValueType;
+		PrototypeInputActions.Add(Action);
+		return Action;
+	};
+
+	UInputAction* MoveForwardAction = MakeAction(TEXT("IA_MoveForward"), EInputActionValueType::Axis1D);
+	UInputAction* MoveRightAction = MakeAction(TEXT("IA_MoveRight"), EInputActionValueType::Axis1D);
+	UInputAction* TurnAction = MakeAction(TEXT("IA_Turn"), EInputActionValueType::Axis1D);
+	UInputAction* LookUpAction = MakeAction(TEXT("IA_LookUp"), EInputActionValueType::Axis1D);
+	UInputAction* LightAttackAction = MakeAction(TEXT("IA_LightAttack"), EInputActionValueType::Boolean);
+	UInputAction* HeavyAttackAction = MakeAction(TEXT("IA_HeavyAttack"), EInputActionValueType::Boolean);
+	UInputAction* DodgeAction = MakeAction(TEXT("IA_Dodge"), EInputActionValueType::Boolean);
+	UInputAction* SprintAction = MakeAction(TEXT("IA_Sprint"), EInputActionValueType::Boolean);
+	UInputAction* LockOnAction = MakeAction(TEXT("IA_LockOn"), EInputActionValueType::Boolean);
+	UInputAction* CastAction = MakeAction(TEXT("IA_Cast"), EInputActionValueType::Boolean);
+	UInputAction* ConsumeAction = MakeAction(TEXT("IA_Consume"), EInputActionValueType::Boolean);
+	UInputAction* CultivateAction = MakeAction(TEXT("IA_Cultivate"), EInputActionValueType::Boolean);
+
+	PrototypeMappingContext->MapKey(MoveForwardAction, EKeys::W);
+	FEnhancedActionKeyMapping& MoveBack = PrototypeMappingContext->MapKey(MoveForwardAction, EKeys::S);
+	MoveBack.Modifiers.Add(NewObject<UInputModifierNegate>(PrototypeMappingContext));
+	PrototypeMappingContext->MapKey(MoveForwardAction, EKeys::Gamepad_LeftStick_Up);
+	FEnhancedActionKeyMapping& MoveBackPad = PrototypeMappingContext->MapKey(MoveForwardAction, EKeys::Gamepad_LeftStick_Down);
+	MoveBackPad.Modifiers.Add(NewObject<UInputModifierNegate>(PrototypeMappingContext));
+	PrototypeMappingContext->MapKey(MoveRightAction, EKeys::D);
+	FEnhancedActionKeyMapping& MoveLeft = PrototypeMappingContext->MapKey(MoveRightAction, EKeys::A);
+	MoveLeft.Modifiers.Add(NewObject<UInputModifierNegate>(PrototypeMappingContext));
+	PrototypeMappingContext->MapKey(MoveRightAction, EKeys::Gamepad_LeftStick_Right);
+	FEnhancedActionKeyMapping& MoveLeftPad = PrototypeMappingContext->MapKey(MoveRightAction, EKeys::Gamepad_LeftStick_Left);
+	MoveLeftPad.Modifiers.Add(NewObject<UInputModifierNegate>(PrototypeMappingContext));
+	PrototypeMappingContext->MapKey(TurnAction, EKeys::MouseX);
+	PrototypeMappingContext->MapKey(TurnAction, EKeys::Gamepad_RightStick_Right);
+	FEnhancedActionKeyMapping& TurnLeftPad = PrototypeMappingContext->MapKey(TurnAction, EKeys::Gamepad_RightStick_Left);
+	TurnLeftPad.Modifiers.Add(NewObject<UInputModifierNegate>(PrototypeMappingContext));
+	FEnhancedActionKeyMapping& MouseLook = PrototypeMappingContext->MapKey(LookUpAction, EKeys::MouseY);
+	MouseLook.Modifiers.Add(NewObject<UInputModifierNegate>(PrototypeMappingContext));
+	PrototypeMappingContext->MapKey(LookUpAction, EKeys::Gamepad_RightStick_Up);
+	FEnhancedActionKeyMapping& LookDownPad = PrototypeMappingContext->MapKey(LookUpAction, EKeys::Gamepad_RightStick_Down);
+	LookDownPad.Modifiers.Add(NewObject<UInputModifierNegate>(PrototypeMappingContext));
+
+	PrototypeMappingContext->MapKey(LightAttackAction, EKeys::LeftMouseButton);
+	PrototypeMappingContext->MapKey(LightAttackAction, EKeys::Gamepad_FaceButton_Bottom);
+	PrototypeMappingContext->MapKey(HeavyAttackAction, EKeys::Q);
+	PrototypeMappingContext->MapKey(HeavyAttackAction, EKeys::Gamepad_FaceButton_Right);
+	PrototypeMappingContext->MapKey(DodgeAction, EKeys::SpaceBar);
+	PrototypeMappingContext->MapKey(DodgeAction, EKeys::Gamepad_FaceButton_Left);
+	PrototypeMappingContext->MapKey(SprintAction, EKeys::LeftShift);
+	PrototypeMappingContext->MapKey(SprintAction, EKeys::Gamepad_LeftShoulder);
+	PrototypeMappingContext->MapKey(LockOnAction, EKeys::Tab);
+	PrototypeMappingContext->MapKey(LockOnAction, EKeys::Gamepad_RightThumbstick);
+	PrototypeMappingContext->MapKey(CastAction, EKeys::E);
+	PrototypeMappingContext->MapKey(CastAction, EKeys::Gamepad_FaceButton_Top);
+	PrototypeMappingContext->MapKey(ConsumeAction, EKeys::F);
+	PrototypeMappingContext->MapKey(ConsumeAction, EKeys::Gamepad_RightShoulder);
+	PrototypeMappingContext->MapKey(CultivateAction, EKeys::C);
+	PrototypeMappingContext->MapKey(CultivateAction, EKeys::Gamepad_DPad_Up);
+
+	EnhancedInput->BindAction(MoveForwardAction, ETriggerEvent::Triggered, this, &AIFPlayableCharacter::MoveForward);
+	EnhancedInput->BindAction(MoveRightAction, ETriggerEvent::Triggered, this, &AIFPlayableCharacter::MoveRight);
+	EnhancedInput->BindAction(TurnAction, ETriggerEvent::Triggered, this, &AIFPlayableCharacter::Turn);
+	EnhancedInput->BindAction(LookUpAction, ETriggerEvent::Triggered, this, &AIFPlayableCharacter::LookUp);
+	EnhancedInput->BindAction(LightAttackAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::LightAttack);
+	EnhancedInput->BindAction(HeavyAttackAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::HeavyAttack);
+	EnhancedInput->BindAction(DodgeAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::Dodge);
+	EnhancedInput->BindAction(SprintAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::StartSprint);
+	EnhancedInput->BindAction(SprintAction, ETriggerEvent::Completed, this, &AIFPlayableCharacter::StopSprint);
+	EnhancedInput->BindAction(SprintAction, ETriggerEvent::Canceled, this, &AIFPlayableCharacter::StopSprint);
+	EnhancedInput->BindAction(LockOnAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::ToggleLockOn);
+	EnhancedInput->BindAction(CastAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::CastResource);
+	EnhancedInput->BindAction(ConsumeAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::ConsumeResource);
+	EnhancedInput->BindAction(CultivateAction, ETriggerEvent::Started, this, &AIFPlayableCharacter::CultivateResource);
+
+	if (APlayerController* PC = Cast<APlayerController>(GetController()))
+	{
+		if (ULocalPlayer* LocalPlayer = PC->GetLocalPlayer())
+		{
+			if (UEnhancedInputLocalPlayerSubsystem* Subsystem = LocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
+			{
+				EnhancedInputSubsystem = Subsystem;
+				Subsystem->AddMappingContext(PrototypeMappingContext, 0);
+			}
+		}
+	}
 }
 
-void AIFPlayableCharacter::MoveForward(float Value)
+void AIFPlayableCharacter::MoveForward(const FInputActionValue& ActionValue)
 {
+	const float Value = ActionValue.Get<float>();
 	if (Controller && Value != 0.0f)
 	{
 		const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
@@ -90,8 +186,9 @@ void AIFPlayableCharacter::MoveForward(float Value)
 	}
 }
 
-void AIFPlayableCharacter::MoveRight(float Value)
+void AIFPlayableCharacter::MoveRight(const FInputActionValue& ActionValue)
 {
+	const float Value = ActionValue.Get<float>();
 	if (Controller && Value != 0.0f)
 	{
 		const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
@@ -99,8 +196,11 @@ void AIFPlayableCharacter::MoveRight(float Value)
 	}
 }
 
-void AIFPlayableCharacter::Turn(float Value) { AddControllerYawInput(Value); }
-void AIFPlayableCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
+void AIFPlayableCharacter::Turn(const FInputActionValue& Value) { AddControllerYawInput(Value.Get<float>()); }
+void AIFPlayableCharacter::LookUp(const FInputActionValue& Value) { AddControllerPitchInput(Value.Get<float>()); }
+
+void AIFPlayableCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
+void AIFPlayableCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
 
 void AIFPlayableCharacter::LightAttack()
 {

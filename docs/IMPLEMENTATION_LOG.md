@@ -14,6 +14,7 @@ Phase 0 complete for the local C++ project and documentation foundation; Phase 1
 - Authored `Content/Maps/L_Graybox.umap` with a PlayerStart using the Editor Python commandlet; set it as the editor and game default map. The GameMode spawns the graybox arena, enemy and resource actors on start.
 - Added desktop prototype input mappings and Unreal ignore rules.
 - Added configurable Ember/Bloom, Tide/Spark, Tide/Bloom, Ember/Tide and Ember/Spark reaction rules. Reactions currently apply prototype area damage/stun; Root Snare also heals the casting player. This is graybox functionality, with visuals, balancing, and hands-on validation still pending.
+- Replaced legacy input bindings with a runtime Enhanced Input context for keyboard/mouse and gamepad, including sprint and all three resource choices. The context is removed when the character ends play. Touch controls and remapping are still future work.
 - Initialized Git and pushed the initial README-only commit to `https://github.com/dhavalrana-dev/Infernal-Feast-Saga.git`.
 
 ### Build and tests
@@ -21,6 +22,7 @@ Phase 0 complete for the local C++ project and documentation foundation; Phase 1
 - Build: `Build.bat InfernalFeastEditor Win64 Development -project=... -WaitMutex -NoHotReloadFromIDE` — succeeded with UE 5.8.4 and MSVC 14.51. First run exposed target build-setting mismatch and C++ superclass/type errors; fixed, then rebuild passed. MSVC is newer than UE's preferred 14.50 and emitted a caution.
 - Build: `Build.bat InfernalFeast Win64 Development -project=... -WaitMutex -NoHotReloadFromIDE` — succeeded; emits the same compiler-version caution.
 - Reaction milestone builds: Editor and standalone Win64 targets both compile after adding the config-backed reaction resolver. Headless Editor game startup loaded `/Game/Maps/L_Graybox`, brought the world up with `IFGrayboxGameMode`, and shut down cleanly. This verifies map/GameMode startup only; config values and reaction input sequences still need runtime validation.
+- Enhanced Input milestone builds: Editor and standalone Win64 targets compile. Headless Editor game startup still loaded `/Game/Maps/L_Graybox` with `IFGrayboxGameMode`; this confirms startup after the input conversion, not actual key/button response.
 - Runtime input/combat/resource interactions: pending manual validation.
 - Device performance: not measured.
 
@@ -34,4 +36,4 @@ Android Studio is installed, but Android SDK/NDK and adb were not found in the i
 
 ### Next milestone
 
-Open the saved graybox map in the editor, verify the arena visuals and player spawn, then validate movement, camera, target selection, melee and the three resource choices with keyboard/mouse. Replace legacy mappings with Enhanced Input before the mobile touch pass.
+Open the saved graybox map in the editor and validate keyboard/mouse and gamepad movement, sprint, camera, target selection, melee and all three resource choices. Then build the responsive touch HUD and validate safe areas and input on Android.

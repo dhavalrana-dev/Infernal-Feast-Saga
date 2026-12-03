@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "IFPlayableCharacter.generated.h"
 
+struct FInputActionValue;
+
 UCLASS()
 class INFERNALFEAST_API AIFPlayableCharacter : public ACharacter
 {
@@ -11,6 +13,7 @@ class INFERNALFEAST_API AIFPlayableCharacter : public ACharacter
 
 public:
 	AIFPlayableCharacter();
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	void ReceivePrototypeHit(float Damage);
@@ -18,13 +21,15 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
-	void MoveForward(float Value);
-	void MoveRight(float Value);
-	void Turn(float Value);
-	void LookUp(float Value);
+	void MoveForward(const FInputActionValue& Value);
+	void MoveRight(const FInputActionValue& Value);
+	void Turn(const FInputActionValue& Value);
+	void LookUp(const FInputActionValue& Value);
 	void LightAttack();
 	void HeavyAttack();
 	void Dodge();
+	void StartSprint();
+	void StopSprint();
 	void ToggleLockOn();
 	void CastResource();
 	void ConsumeResource();
@@ -42,6 +47,13 @@ protected:
 
 private:
 	TWeakObjectPtr<class AIFTrainingEnemy> LockedTarget;
+	UPROPERTY(Transient)
+	TObjectPtr<class UInputMappingContext> PrototypeMappingContext;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<class UInputAction>> PrototypeInputActions;
+	TWeakObjectPtr<class UEnhancedInputLocalPlayerSubsystem> EnhancedInputSubsystem;
 	float AttackCooldown = 0.0f;
 	float DodgeCooldown = 0.0f;
+	float WalkSpeed = 430.0f;
+	float SprintSpeed = 650.0f;
 };

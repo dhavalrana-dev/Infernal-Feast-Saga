@@ -13,6 +13,18 @@ Landscape, over-the-shoulder third-person action. Move, sprint, evade, target, a
 - Elemental abilities with readable costs, cooldowns and reaction rules.
 - Launch nearby physical resources into enemies, hazards or other objects; clamp speed and use deterministic reaction outcomes.
 
+### Graybox controls
+
+| Action | Keyboard/mouse | Gamepad |
+|---|---|---|
+| Move / camera | WASD / mouse | Left / right stick |
+| Light / heavy attack | Left mouse / Q | South / East face buttons |
+| Dodge / sprint | Space / Left Shift | West face button / left shoulder |
+| Lock on | Tab | Right stick click |
+| Cast / consume / cultivate | E / F / C | North face button / right shoulder / D-pad up |
+
+These are prototype bindings built with Enhanced Input; touch controls and remapping are not implemented.
+
 ### Consume, Cast or Cultivate
 
 Each eligible resource supports three distinct verbs:
