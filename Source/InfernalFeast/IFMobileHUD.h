@@ -44,6 +44,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> HealthLabel;
 	UPROPERTY(Transient) TObjectPtr<class UProgressBar> EnemyHealthBar;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> EnemyHealthLabel;
+	UPROPERTY(Transient) TObjectPtr<class UTextBlock> ResourceHintLabel;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> CultivateLabel;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UButton>> ActionButtons;
 	TWeakObjectPtr<class AIFTrainingEnemy> HUDTrackedEnemy;
@@ -55,4 +56,5 @@ private:
 	FVector2D MoveInput = FVector2D::ZeroVector;
 	float StickRadius = 105.0f;
 	float EnemyRefreshRemaining = 0.0f;
+	float ResourceRefreshRemaining = 0.0f;
 };

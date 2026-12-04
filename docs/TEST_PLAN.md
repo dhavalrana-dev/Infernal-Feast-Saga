@@ -12,7 +12,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Full Android cooked package creates `InfernalFeast-arm64.apk` and its OBB; installation succeeds on the Pixel_10_Pro_XL AVD.
 - [ ] AVD reaches `/Game/Maps/L_Graybox`: blocked by UE 5.8.4 Vulkan RHI assertion `PSO->VulkanPipeline == 0` during startup. AVD OpenGL ES 3.1 fallback is below UE's supported ES 3.2 minimum. Physical Android startup is confirmed.
 - [x] Physical Android 16 / arm64 APK and OBB install; `GameActivity` launches and remains alive. UE writes a Vulkan pipeline cache on the phone.
-- [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, the player health/progression HUD, nearest-enemy health at 80/80, eight action buttons and the default touch sticks in landscape.
+- [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, player health/progression, nearest-enemy health at 80/80, nearest essence `BLOOM`, eight action buttons and default touch sticks in landscape.
 - [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
 - [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
@@ -20,6 +20,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
 - [ ] On device, Consume/Cast/Cultivate each consume one nearby resource and produce distinct expected outcomes.
+- [ ] Confirm the HUD essence hint updates after movement or a resource choice, including the no-resource-in-reach state.
 - [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
 - [ ] Exercise configured element-pair reactions on the device and confirm their damage, stun and healing outcomes.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.

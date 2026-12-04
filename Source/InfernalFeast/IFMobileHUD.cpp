@@ -2,6 +2,7 @@
 
 #include "IFPlayableCharacter.h"
 #include "IFTrainingEnemy.h"
+#include "IFElementalResource.h"
 #include "Components/Border.h"
 #include "Components/Button.h"
 #include "Components/CanvasPanel.h"
@@ -105,6 +106,17 @@ void UIFMobileHUD::BuildLayout()
 	EnemyHealthSlot->SetSize(FVector2D(360.0f, 14.0f));
 	EnemyHealthLabel->SetVisibility(ESlateVisibility::Collapsed);
 	EnemyHealthBar->SetVisibility(ESlateVisibility::Collapsed);
+
+	ResourceHintLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("NearbyResourceHint"));
+	ResourceHintLabel->SetText(FText::FromString(TEXT("NO RESOURCE IN REACH")));
+	ResourceHintLabel->SetJustification(ETextJustify::Center);
+	ResourceHintLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.78f, 0.78f, 0.78f, 0.85f)));
+	ResourceHintLabel->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 16, FName("Bold")));
+	UCanvasPanelSlot* ResourceHintSlot = GameplayCanvas->AddChildToCanvas(ResourceHintLabel);
+	ResourceHintSlot->SetAnchors(FAnchors(0.5f, 0.0f, 0.5f, 0.0f));
+	ResourceHintSlot->SetAlignment(FVector2D(0.5f, 0.0f));
+	ResourceHintSlot->SetPosition(FVector2D(0.0f, 80.0f));
+	ResourceHintSlot->SetSize(FVector2D(360.0f, 26.0f));
 
 	CultivateLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("CultivateCount"));
 	CultivateLabel->SetText(FText::FromString(TEXT("SANCTUARY SEEDS  0")));
@@ -218,6 +230,33 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 	{
 		EnemyHealthLabel->SetVisibility(ESlateVisibility::Collapsed);
 		EnemyHealthBar->SetVisibility(ESlateVisibility::Collapsed);
+	}
+
+	ResourceRefreshRemaining -= InDeltaTime;
+	if (ResourceRefreshRemaining <= 0.0f)
+	{
+		AIFElementalResource* Resource = nullptr;
+		if (AIFPlayableCharacter* Character = GetPlayerCharacter()) Resource = Character->FindNearbyResource();
+		if (Resource)
+		{
+			const TCHAR* ElementName = TEXT("UNKNOWN");
+			FLinearColor ElementTint(0.88f, 0.88f, 0.88f);
+			switch (Resource->GetElement())
+			{
+			case EIFElement::Ember: ElementName = TEXT("EMBER"); ElementTint = FLinearColor(1.0f, 0.38f, 0.18f); break;
+			case EIFElement::Tide: ElementName = TEXT("TIDE"); ElementTint = FLinearColor(0.30f, 0.78f, 1.0f); break;
+			case EIFElement::Bloom: ElementName = TEXT("BLOOM"); ElementTint = FLinearColor(0.48f, 1.0f, 0.44f); break;
+			case EIFElement::Spark: ElementName = TEXT("SPARK"); ElementTint = FLinearColor(1.0f, 0.86f, 0.28f); break;
+			}
+			ResourceHintLabel->SetText(FText::FromString(FString::Printf(TEXT("NEAREST ESSENCE  %s"), ElementName)));
+			ResourceHintLabel->SetColorAndOpacity(FSlateColor(ElementTint));
+		}
+		else
+		{
+			ResourceHintLabel->SetText(FText::FromString(TEXT("NO RESOURCE IN REACH")));
+			ResourceHintLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.78f, 0.78f, 0.78f, 0.85f)));
+		}
+		ResourceRefreshRemaining = 0.25f;
 	}
 }
 
