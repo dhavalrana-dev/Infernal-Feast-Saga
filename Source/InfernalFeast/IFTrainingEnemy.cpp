@@ -44,6 +44,16 @@ void AIFTrainingEnemy::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	HitFlashRemaining = FMath::Max(0.0f, HitFlashRemaining - DeltaSeconds);
 	AttackCooldown = FMath::Max(0.0f, AttackCooldown - DeltaSeconds);
+	if (IsStunned())
+	{
+		StunRemaining = FMath::Max(0.0f, StunRemaining - DeltaSeconds);
+		if (IsStunned())
+		{
+			UpdateBodyColor();
+			return;
+		}
+		UE_LOG(LogTemp, Log, TEXT("InfernalFeast: %s stun ended at %.3f"), *GetName(), GetWorld()->GetTimeSeconds());
+	}
 	AIFPlayableCharacter* Player = Cast<AIFPlayableCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
 	const float Distance = Player ? FVector::Dist2D(Player->GetActorLocation(), GetActorLocation()) : TNumericLimits<float>::Max();
 	if (AttackTelegraphRemaining > 0.0f)
@@ -63,11 +73,6 @@ void AIFTrainingEnemy::Tick(float DeltaSeconds)
 		}
 	}
 	UpdateBodyColor();
-	if (StunRemaining > 0.0f)
-	{
-		StunRemaining = FMath::Max(0.0f, StunRemaining - DeltaSeconds);
-		return;
-	}
 	if (!Player) return;
 	const FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
 	if (Distance > 145.0f && Distance < 1100.0f)
@@ -109,7 +114,9 @@ void AIFTrainingEnemy::ReceivePrototypeHit(float Damage)
 
 void AIFTrainingEnemy::ApplyPrototypeStun(float Seconds)
 {
+	if (Seconds <= 0.0f || CurrentHealth <= 0.0f) return;
 	StunRemaining = FMath::Max(StunRemaining, Seconds);
+	UE_LOG(LogTemp, Log, TEXT("InfernalFeast: %s stunned at %.3f for %.3fs"), *GetName(), GetWorld()->GetTimeSeconds(), StunRemaining);
 	AttackTelegraphRemaining = 0.0f;
 	UpdateBodyColor();
 	if (GetCharacterMovement()) GetCharacterMovement()->StopMovementImmediately();

@@ -30,7 +30,8 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
 - [x] On the physical Android 16 phone, acquire Lock from the starting position and tap Cast twice. Bloom reduced fiend health from 80 to 56. Tide reduced it to 22, consistent with a second 24-damage hit plus 10 Root Snare damage. The essence hint advanced from Bloom to Tide to no resource in reach.
 - [x] The HUD displayed `ROOT SNARE!` after the second impact and cleared it afterward. The Unreal log recorded the reaction on the training enemy.
-- [ ] Check Root Snare healing with missing health and measure its stun duration. Exercise the other configured pairs on the device.
+- [x] On the physical Android 16 phone, use the development console to set guardian health before each fresh encounter. Tap Lock, then cast Bloom and Tide. Root Snare raised vitality from 60 to 74 in one run and from 96 to the cap of 100 in another. The enemy label showed `STUNNED` on impact and cleared after recovery. The game-time log intervals were 0.912 and 0.913 seconds for the configured 0.9-second stun.
+- [x] All five configured pairs produced their named banner and expected damage on one training fiend. See the Android measurements below.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
 - [ ] Confirm melee and thrown-resource hits produce a brief enemy hit flash and that it returns to its base appearance.
 - [ ] Confirm the fiend glows during its 0.5-second attack wind-up, deals damage if the player remains close, and cancels the attack if the player leaves range or stuns it.
@@ -46,6 +47,18 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
 Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB taps reached combat and resource actions. Direct-finger usability, the hit flash, attack telegraph and dodge timing still need hands-on play.
+
+## Android reaction measurements
+
+On a physical Android 16 phone running the arm64 Development build, start a fresh encounter, lock the training fiend and cast two nearby essences. For the four pairs beyond the default Bloom and Tide, use the development console to set the nearby orb element before each cast. Confirm the element in the HUD, then tap Cast. Each fiend started at 80 health and had 56 after the first hit. Stun intervals below use the fiend's game-time log timestamps.
+
+| Cast order | HUD reaction | Health after second hit | Configured stun | Observed stun |
+|---|---|---:|---:|---:|
+| Bloom then Tide | Root Snare | 22 | 0.900 s | 0.912–0.913 s |
+| Ember then Bloom | Wildfire | 10 | 0.450 s | 0.467 s |
+| Tide then Spark | Conductive Arc | 14 | 0.750 s | 0.763 s |
+| Ember then Tide | Steam Burst | 20 | 0.300 s | 0.316 s |
+| Ember then Spark | Volatile Burst | 6 | 0.250 s | 0.265 s |
 
 ## Vertical slice test areas
 

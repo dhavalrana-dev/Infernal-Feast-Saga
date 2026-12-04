@@ -283,8 +283,9 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 
 	if (AIFTrainingEnemy* Enemy = LockedEnemy ? LockedEnemy : HUDTrackedEnemy.Get())
 	{
-		EnemyHealthLabel->SetText(FText::FromString(FString::Printf(TEXT("%s  %.0f / %.0f"),
-			LockedEnemy ? TEXT("LOCKED FIEND") : TEXT("NEAREST FIEND"), Enemy->GetCurrentHealth(), Enemy->GetMaxHealth())));
+		EnemyHealthLabel->SetText(FText::FromString(FString::Printf(TEXT("%s  %.0f / %.0f%s"),
+			LockedEnemy ? TEXT("LOCKED FIEND") : TEXT("NEAREST FIEND"), Enemy->GetCurrentHealth(), Enemy->GetMaxHealth(),
+			Enemy->IsStunned() ? TEXT("  STUNNED") : TEXT(""))));
 		EnemyHealthBar->SetPercent(Enemy->GetHealthPercent());
 		EnemyHealthLabel->SetVisibility(ESlateVisibility::HitTestInvisible);
 		EnemyHealthBar->SetVisibility(ESlateVisibility::HitTestInvisible);
