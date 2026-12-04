@@ -16,6 +16,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Latest defeat/respawn package installs and launches on the physical Android 16 phone; the game window has focus and startup logs confirm the eight-button HUD and all four starting resources. Captured a visible startup frame at `Artifacts/Android/physical-defeat-startup.png`.
 - [x] Reaction-feedback package compiles for Android arm64, installs and launches on the physical phone; the arena and existing HUD remain visible. Pair activation and the timed reaction banner still need a gameplay interaction check.
 - [x] Enemy hit-feedback package compiles, installs and launches on the physical Android 16 phone; startup logs confirm the HUD and four resources. The enemy flash itself awaits a combat interaction check.
+- [x] Enemy-attack telegraph package builds, installs and launches on the physical phone; `GameActivity` has focus and the game process remains alive. Confirming the wind-up, hit timing and dodge cancellation remains pending.
 - [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
 - [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
@@ -30,6 +31,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Confirm a successful element pair displays its named reaction banner briefly without obscuring the enemy or touch controls.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
 - [ ] Confirm melee and thrown-resource hits produce a brief enemy hit flash and that it returns to its base appearance.
+- [ ] Confirm the fiend glows during its 0.5-second attack wind-up, deals damage if the player remains close, and cancels the attack if the player leaves range or stuns it.
 - [ ] Dodge respects cooldown and resolves without floor penetration.
 - [ ] Lock-on selects and releases a valid target; camera behavior is readable.
 - [ ] Nearby resource can be launched, consumed or cultivated; confirm a thrown resource is marked spent and cannot be selected again.
@@ -38,7 +40,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
-Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch, including after adding reaction feedback. ADB-injected action taps have not produced a logged action callback; gameplay touch response, the reaction banner, and the defeat countdown/respawn sequence remain unverified by direct play.
+Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB-injected action taps have not produced a logged action callback; gameplay touch response, the reaction banner, hit flash, attack telegraph, and dodge timing remain unverified by direct play.
 
 ## Vertical slice test areas
 

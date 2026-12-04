@@ -8,7 +8,7 @@
 - On the physical Android 16 / arm64 device, the APK and OBB install and `GameActivity` launches; the process remains alive and UE saves a Vulkan pipeline cache. Fresh launch renders the map and HUD. ADB-injected taps have not produced a logged action callback and some follow-up captures are dark; direct touch is required to validate the action path.
 - The Android package identifier is still Unreal's development placeholder `com.YourCompany.InfernalFeast`; assign the final application id before release configuration.
 - Lock-on rotates the camera toward the selected target; attacks are still proximity-based and do not explicitly prioritize the locked target. Manual target switching and input validation remain pending.
-- Enemy presentation and player visuals are primitive placeholders; the enemy now has a brief material hit flash, but animation, telegraphs, richer hit reactions, audio and authored HUD assets are still pending.
+- Enemy presentation and player visuals are primitive placeholders; the enemy has a brief hit flash and an orange material attack wind-up, but animation, richer hit reactions, audio and authored HUD assets are still pending.
 - Elemental orbs receive per-element tint from Unreal's built-in material; five configurable pair reactions now apply area damage/stun, one can heal the player, and the mobile HUD reports the reaction name briefly. Reaction presentation beyond the label, tuning and hands-on gameplay validation remain pending.
 - Cultivate count and health are not persistent; there is no save implementation.
 - Dodge currently has a cooldown and impulse, but no invulnerability frames, animation or perfect-dodge window.

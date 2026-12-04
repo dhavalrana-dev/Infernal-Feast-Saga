@@ -6,7 +6,7 @@ These values are prototype starting points only. Tune through controlled playtes
 |---|---:|---|
 | Guardian health | 100 | Simple graybox survival baseline |
 | Enemy health | 80 | Supports repeated attack feedback |
-| Enemy contact damage | 8 | Exposes dodge timing; tune after telegraph animation |
+| Enemy contact damage / telegraph | 8 / 0.5 s | Exposes a readable dodge window; tune on device |
 | Light attack damage / lockout | 18 / 0.28 s | Fast repeatable test action |
 | Heavy attack damage / lockout | 34 / 0.72 s | Clear slower commitment |
 | Dodge impulse / recovery gate | 720 / 0.85 s | Prototype feel only; no i-frame implementation yet |
