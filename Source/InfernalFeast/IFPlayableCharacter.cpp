@@ -87,6 +87,14 @@ void AIFPlayableCharacter::EnsureMobileHUD()
 	if (MobileHUD)
 	{
 		MobileHUD->AddToViewport(100);
+		FInputModeGameAndUI InputMode;
+		InputMode.SetWidgetToFocus(MobileHUD->TakeWidget());
+		InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+		PC->SetInputMode(InputMode);
+		PC->bEnableTouchEvents = true;
+		PC->bEnableClickEvents = true;
+		PC->bShowMouseCursor = false;
+		UE_LOG(LogTemp, Display, TEXT("InfernalFeast: mobile input configured for GameAndUI with touch and click enabled"));
 		UE_LOG(LogTemp, Display, TEXT("InfernalFeast: native mobile HUD added for %s"), *GetNameSafe(this));
 	}
 	else
