@@ -67,6 +67,7 @@ private:
 	TWeakObjectPtr<class UEnhancedInputLocalPlayerSubsystem> EnhancedInputSubsystem;
 	float AttackCooldown = 0.0f;
 	float DodgeCooldown = 0.0f;
+	double DodgeProtectionEndsAt = 0.0;
 	float WalkSpeed = 430.0f;
 	float SprintSpeed = 650.0f;
 	FTransform RespawnTransform = FTransform::Identity;

@@ -11,6 +11,6 @@
 - Enemy presentation and player visuals are primitive placeholders; the enemy has a brief hit flash and an orange material attack wind-up, but animation, richer hit reactions, audio and authored HUD assets are still pending.
 - Elemental orbs receive per-element tint from Unreal's built-in material; five configurable pair reactions now apply area damage/stun, one can heal the player, and the mobile HUD reports the reaction name briefly. Reaction presentation beyond the label, tuning and hands-on gameplay validation remain pending.
 - Cultivate count and health are not persistent; there is no save implementation.
-- Dodge currently has a cooldown and impulse, but no invulnerability frames, animation or perfect-dodge window.
+- Dodge follows movement input and falls back to the character's facing direction. The first 0.20 seconds protect against incoming damage. Dodge animation and perfect-dodge rewards are pending.
 - The Mobile Forward config is an initial baseline; Android compilation and device support/performance remain unverified.
 - The historical `.docx` still contains former GroveQuest direction; `docs/README.md` identifies it as superseded.
