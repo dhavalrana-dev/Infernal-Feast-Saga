@@ -16,7 +16,7 @@ Deliver the first Android-first playable loop in the graybox arena. Desktop targ
 | P1.2 Enhanced Input desktop/gamepad context | Implemented; hands-on check pending | Runtime context is compiled. Keep as a development/controller path, not the mobile acceptance path. |
 | P1.3 Landscape touch HUD and touch zones | Implemented in native UMG; Android validation pending | HUD has safe-zone health/progression, left drag movement, right drag camera and action buttons. Check layout, multitouch, response and safe areas on Android. |
 | P1.4 Android toolchain and first package | Complete | Android arm64 target compiled with SDK Platform 36, Build Tools 36.0.0, NDK r28c and Java 21. Full cooked APK+OBB archived to `Artifacts/Android`; repeatable command is `Scripts/BuildAndroid.ps1`. |
-| P1.5 Mobile combat usability and phase gate | Blocked on a supported runtime target | Package installs on the Pixel_10_Pro_XL AVD, but UE 5.8.4 asserts in Vulkan pipeline initialization before the graybox map loads. The AVD's OpenGL ES 3.1 fallback is unsupported by this engine. Retest on a supported physical Android device, then validate touch/combat behavior. |
+| P1.5 Mobile combat usability and phase gate | Pending device install | The Pixel_10_Pro_XL AVD exits on a UE 5.8.4 Vulkan pipeline assertion before the map loads. A physical arm64 Android 16 device is detected, but its security policy rejected APK installation (`INSTALL_FAILED_USER_RESTRICTED`). Once USB installs are enabled, validate startup and touch/combat behavior on that device. |
 
 **Gate:** repeatable Android playable loop, readable touch combat, controlled throws, three distinct resource choices, touch usability and at least one device run. Phase 2 begins only after this gate passes.
 

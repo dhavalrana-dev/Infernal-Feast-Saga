@@ -24,7 +24,7 @@
 | Flutter | Checkout at `E:/flutter`; not used by the native Unreal Android target |
 | Blender | Blender 5.2 installed at `F:/Program Files/Blender Foundation/Blender 5.2/blender.exe` |
 | Blender MCP | No local Blender MCP connector/tool is exposed in this session. Local Blender Python remains available as a fallback. |
-| Physical Android device | No physical device enumerated by adb; hardware availability remains unverified |
+| Physical Android device | ADB detects model `23127PN0CG`, arm64-v8a, Android 16/API 36. APK installation is currently rejected with `INSTALL_FAILED_USER_RESTRICTED`; enable USB installs/accept the device prompt before retrying. |
 
 ## Available capacity
 

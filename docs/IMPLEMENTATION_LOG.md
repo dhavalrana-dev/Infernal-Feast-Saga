@@ -53,8 +53,9 @@ Validate startup on a supported Android device, then check touch movement/camera
 
 - The first compile-only APK correctly failed because it had no cooked project data. After cooking and packaging the OBB, the descriptor-file error disappeared.
 - The packaged app initializes Android and Vulkan, then UE 5.8.4 exits on `Assertion failed: PSO->VulkanPipeline == 0` in `VulkanPipeline.cpp:2133`, before `/Game/Maps/L_Graybox` loads. The AVD reports OpenGL ES 3.1; UE's OpenGL fallback requires ES 3.2 or newer. No touch HUD or combat behavior has been verified.
+- A physical Android 16 / arm64 phone (ADB model `23127PN0CG`) was detected. Android rejected the development APK with `INSTALL_FAILED_USER_RESTRICTED` before install, so no package data was changed on that device.
 - A project-level attempt to disable the chunked Vulkan PSO cache did not produce a confirmed playable screen and was reverted. The project retains Unreal's default setting.
 
 ### Current status
 
-P1.4 Android compile/package is complete. P1.5 is pending a supported runtime target and remains blocked on the tested AVD's Vulkan startup failure. A physical-device run is required before accepting mobile gameplay behavior or performance.
+P1.4 Android compile/package is complete. P1.5 remains pending: the AVD has a Vulkan startup failure, and the physical phone requires USB install permission before it can be tested. Mobile gameplay behavior and performance are not yet accepted.
