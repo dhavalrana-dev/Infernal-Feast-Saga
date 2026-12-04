@@ -24,6 +24,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
+- [x] On physical Android 16, hold Sprint for 1.6 seconds with an ADB stationary touch. Console reads of the guardian's `MaxWalkSpeed` showed 430 cm/s before the press, 650 cm/s during the hold and 430 cm/s after release. Simultaneous movement and Sprint with direct touch still need a play check.
 - [x] On physical Android, a Light tap 34 ms after Heavy reached the HUD while the shared cooldown was active. Fiend health stayed at 46. Both buttons displayed the countdown, then restored their labels. The next Light reduced fiend health to 28.
 - [x] On physical Android 16, an ADB tap triggered Dodge. A screenshot during recovery showed `0.8s` on the Dodge button, and a screenshot after cooldown showed `DODGE` again.
 - [x] On physical Android 16, set guardian health to 60 in the development console, then tap Consume on Bloom. Vitality rose to 86 and seeds stayed at zero. Cultivate on Tide and then Spark raised seeds to one and two while vitality stayed at 86. After each choice, `getall IFElementalResource Element` showed only the selected orb had disappeared. The locked Cast checks below cover the projectile outcome.
