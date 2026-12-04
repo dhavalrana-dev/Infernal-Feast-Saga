@@ -2,6 +2,8 @@
 #include "IFElementalResource.h"
 #include "IFTrainingEnemy.h"
 #include "IFMobileHUD.h"
+#include "IFGrayboxMaterial.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputAction.h"
@@ -53,12 +55,28 @@ AIFPlayableCharacter::AIFPlayableCharacter()
 	if (SphereMesh.Succeeded()) Head->SetStaticMesh(SphereMesh.Object);
 	Head->SetRelativeLocation(FVector(0, 0, 63));
 	Head->SetRelativeScale3D(FVector(0.37f));
+	if (UMaterialInterface* GrayboxMaterial = IFGraybox::FindColorMaterial())
+	{
+		Torso->SetMaterial(0, GrayboxMaterial);
+		Head->SetMaterial(0, GrayboxMaterial);
+	}
 }
 
 void AIFPlayableCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	RespawnTransform = GetActorTransform();
+	// Living jade from the art bible, brightened slightly so the guardian reads against the floor.
+	TArray<UStaticMeshComponent*> BodyParts;
+	GetComponents<UStaticMeshComponent>(BodyParts);
+	for (UStaticMeshComponent* Part : BodyParts)
+	{
+		if (UMaterialInstanceDynamic* PartMaterial = Part->CreateAndSetMaterialInstanceDynamic(0))
+		{
+			PartMaterial->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.10f, 0.45f, 0.32f));
+			PartMaterial->SetScalarParameterValue(TEXT("EmissiveStrength"), 0.45f);
+		}
+	}
 	EnsureMobileHUD();
 }
 

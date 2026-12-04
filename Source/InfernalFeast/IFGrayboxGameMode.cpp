@@ -2,7 +2,9 @@
 #include "IFPlayableCharacter.h"
 #include "IFTrainingEnemy.h"
 #include "IFElementalResource.h"
+#include "IFGrayboxMaterial.h"
 #include "Engine/DirectionalLight.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -16,6 +18,7 @@ AIFGrayboxGameMode::AIFGrayboxGameMode()
 {
 	DefaultPawnClass = AIFPlayableCharacter::StaticClass();
 	PlayerControllerClass = APlayerController::StaticClass();
+	GrayboxMaterial = IFGraybox::FindColorMaterial();
 }
 
 void AIFGrayboxGameMode::BeginPlay()
@@ -38,7 +41,7 @@ void AIFGrayboxGameMode::SpawnBlock(const FVector& Location, const FVector& Scal
 	static UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
 	Block->GetStaticMeshComponent()->SetStaticMesh(Cube);
 	Block->SetActorScale3D(Scale);
-	UMaterialInterface* BaseMaterial = Block->GetStaticMeshComponent()->GetMaterial(0);
+	UMaterialInterface* BaseMaterial = GrayboxMaterial ? GrayboxMaterial.Get() : Block->GetStaticMeshComponent()->GetMaterial(0);
 	if (BaseMaterial)
 	{
 		UMaterialInstanceDynamic* Mat = UMaterialInstanceDynamic::Create(BaseMaterial, Block);
@@ -56,7 +59,9 @@ void AIFGrayboxGameMode::SpawnGraybox()
 		KeyLight->SetMobility(EComponentMobility::Movable);
 		if (ULightComponent* LightComponent = KeyLight->GetLightComponent())
 		{
-			LightComponent->SetIntensity(12.0f);
+			// The graybox material has a small emissive floor, so a softer key light keeps
+			// upward-facing surfaces from washing out on Mobile Forward without HDR.
+			LightComponent->SetIntensity(4.0f);
 			LightComponent->SetCastShadows(false);
 		}
 	}

@@ -1,7 +1,9 @@
 #include "IFElementalResource.h"
 #include "IFTrainingEnemy.h"
 #include "IFPlayableCharacter.h"
+#include "IFGrayboxMaterial.h"
 #include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -12,6 +14,7 @@ AIFElementalResource::AIFElementalResource()
 	OrbMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("OrbMesh"));
 	SetRootComponent(OrbMesh);
 	if (SphereMesh.Succeeded()) OrbMesh->SetStaticMesh(SphereMesh.Object);
+	if (UMaterialInterface* GrayboxMaterial = IFGraybox::FindColorMaterial()) OrbMesh->SetMaterial(0, GrayboxMaterial);
 	OrbMesh->SetWorldScale3D(FVector(0.55f));
 	OrbMesh->SetSimulatePhysics(true);
 	OrbMesh->SetEnableGravity(true);
@@ -45,6 +48,8 @@ void AIFElementalResource::UpdateElementAppearance()
 	if (ElementMaterial)
 	{
 		ElementMaterial->SetVectorParameterValue(TEXT("Color"), ElementColor[static_cast<uint8>(Element)]);
+		// Orbs glow so their element reads at a distance and in shade.
+		ElementMaterial->SetScalarParameterValue(TEXT("EmissiveStrength"), 0.8f);
 	}
 }
 

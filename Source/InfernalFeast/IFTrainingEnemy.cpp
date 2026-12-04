@@ -1,7 +1,9 @@
 #include "IFTrainingEnemy.h"
 #include "IFPlayableCharacter.h"
 #include "IFElementReactionSettings.h"
+#include "IFGrayboxMaterial.h"
 #include "Components/CapsuleComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -26,6 +28,11 @@ AIFTrainingEnemy::AIFTrainingEnemy()
 	if (SphereMesh.Succeeded()) HeadMesh->SetStaticMesh(SphereMesh.Object);
 	HeadMesh->SetRelativeLocation(FVector(0, 0, 91));
 	HeadMesh->SetRelativeScale3D(FVector(0.62));
+	if (UMaterialInterface* GrayboxMaterial = IFGraybox::FindColorMaterial())
+	{
+		BodyMesh->SetMaterial(0, GrayboxMaterial);
+		HeadMesh->SetMaterial(0, GrayboxMaterial);
+	}
 }
 
 void AIFTrainingEnemy::BeginPlay()
@@ -37,6 +44,14 @@ void AIFTrainingEnemy::BeginPlay()
 		BodyMaterial = BodyMesh->CreateAndSetMaterialInstanceDynamic(0);
 		if (BodyMaterial) BodyMaterial->SetVectorParameterValue(TEXT("Color"), BaseBodyColor);
 	}
+	if (HeadMesh)
+	{
+		if (UMaterialInstanceDynamic* HeadMaterial = HeadMesh->CreateAndSetMaterialInstanceDynamic(0))
+		{
+			HeadMaterial->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.36f, 0.10f, 0.14f));
+		}
+	}
+	UpdateBodyColor();
 }
 
 void AIFTrainingEnemy::Tick(float DeltaSeconds)
@@ -91,16 +106,20 @@ void AIFTrainingEnemy::UpdateBodyColor()
 {
 	if (!BodyMaterial) return;
 	FLinearColor DisplayColor = BaseBodyColor;
+	float Emissive = 0.3f;
 	if (HitFlashRemaining > 0.0f)
 	{
 		const float FlashAlpha = HitFlashDuration > 0.0f ? HitFlashRemaining / HitFlashDuration : 0.0f;
 		DisplayColor = FMath::Lerp(BaseBodyColor, FLinearColor(1.0f, 0.72f, 0.58f), FlashAlpha);
+		Emissive = FMath::Lerp(0.3f, 1.2f, FlashAlpha);
 	}
 	else if (AttackTelegraphRemaining > 0.0f)
 	{
 		DisplayColor = FLinearColor(1.0f, 0.38f, 0.04f);
+		Emissive = 1.5f;
 	}
 	BodyMaterial->SetVectorParameterValue(TEXT("Color"), DisplayColor);
+	BodyMaterial->SetScalarParameterValue(TEXT("EmissiveStrength"), Emissive);
 }
 
 void AIFTrainingEnemy::ReceivePrototypeHit(float Damage)
