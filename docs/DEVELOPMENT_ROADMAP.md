@@ -12,7 +12,7 @@ Deliver the first Android-first playable loop in the graybox arena. Desktop targ
 
 | Task | Status | Evidence / next action |
 |---|---|---|
-| P1.1 Graybox movement, melee, dodge, throwable resources and pair reactions | Implemented; runtime checks pending | Starting arena now spawns Ember, Tide, Bloom and Spark resources explicitly. A thrown resource is marked spent and excluded from later choices; attack/dodge cooldowns and nearest-enemy health feedback are compiled into Android. Test interactions and reactions on the physical phone. |
+| P1.1 Graybox movement, melee, dodge, throwable resources and pair reactions | Implemented; runtime checks pending | Starting arena spawns all four elements; each resource choice commits once. Defeat now pauses play with a short HUD countdown before returning to the spawn point at full health. Test combat and reactions on the physical phone. |
 | P1.2 Enhanced Input desktop/gamepad context | Implemented; hands-on check pending | Runtime context is compiled. Keep as a development/controller path, not the mobile acceptance path. |
 | P1.3 Landscape touch HUD and touch zones | Android visual startup passed; touch behavior pending | HUD renders health/progression, enemy health, nearest available essence and attack/dodge cooldown countdowns, plus touch zones and action buttons. A config-driven left-handed layout mirrors action buttons and swaps move/look zones; gameplay input still needs direct-touch validation. |
 | P1.4 Android toolchain and first package | Complete | Android arm64 target compiled with SDK Platform 36, Build Tools 36.0.0, NDK r28c and Java 21. Full cooked APK+OBB archived to `Artifacts/Android`; repeatable command is `Scripts/BuildAndroid.ps1`. |

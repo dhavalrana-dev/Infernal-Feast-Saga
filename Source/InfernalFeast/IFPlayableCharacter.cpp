@@ -58,6 +58,7 @@ AIFPlayableCharacter::AIFPlayableCharacter()
 void AIFPlayableCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	RespawnTransform = GetActorTransform();
 	EnsureMobileHUD();
 }
 
@@ -99,6 +100,21 @@ void AIFPlayableCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	AttackCooldown = FMath::Max(0.0f, AttackCooldown - DeltaSeconds);
 	DodgeCooldown = FMath::Max(0.0f, DodgeCooldown - DeltaSeconds);
+	if (bIsPrototypeDefeated)
+	{
+		RespawnRemaining = FMath::Max(0.0f, RespawnRemaining - DeltaSeconds);
+		if (RespawnRemaining <= 0.0f)
+		{
+			SetActorTransform(RespawnTransform, false, nullptr, ETeleportType::TeleportPhysics);
+			Health = 100.0f;
+			GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+			GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+			if (Controller) Controller->SetControlRotation(RespawnTransform.Rotator());
+			bIsPrototypeDefeated = false;
+			UE_LOG(LogTemp, Display, TEXT("InfernalFeast: player respawned at graybox start"));
+		}
+		return;
+	}
 	if (Controller && LockedTarget.IsValid())
 	{
 		const FVector ToTarget = LockedTarget->GetActorLocation() - GetActorLocation();
@@ -210,6 +226,7 @@ void AIFPlayableCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 
 void AIFPlayableCharacter::MoveForward(const FInputActionValue& ActionValue)
 {
+	if (bIsPrototypeDefeated) return;
 	const float Value = ActionValue.Get<float>();
 	if (Controller && Value != 0.0f)
 	{
@@ -220,6 +237,7 @@ void AIFPlayableCharacter::MoveForward(const FInputActionValue& ActionValue)
 
 void AIFPlayableCharacter::MoveRight(const FInputActionValue& ActionValue)
 {
+	if (bIsPrototypeDefeated) return;
 	const float Value = ActionValue.Get<float>();
 	if (Controller && Value != 0.0f)
 	{
@@ -228,15 +246,15 @@ void AIFPlayableCharacter::MoveRight(const FInputActionValue& ActionValue)
 	}
 }
 
-void AIFPlayableCharacter::Turn(const FInputActionValue& Value) { AddControllerYawInput(Value.Get<float>()); }
-void AIFPlayableCharacter::LookUp(const FInputActionValue& Value) { AddControllerPitchInput(Value.Get<float>()); }
+void AIFPlayableCharacter::Turn(const FInputActionValue& Value) { if (!bIsPrototypeDefeated) AddControllerYawInput(Value.Get<float>()); }
+void AIFPlayableCharacter::LookUp(const FInputActionValue& Value) { if (!bIsPrototypeDefeated) AddControllerPitchInput(Value.Get<float>()); }
 
-void AIFPlayableCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
+void AIFPlayableCharacter::StartSprint() { if (!bIsPrototypeDefeated) GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
 void AIFPlayableCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
 
 void AIFPlayableCharacter::ApplyTouchMove(FVector2D StickInput)
 {
-	if (!Controller || StickInput.IsNearlyZero()) return;
+	if (bIsPrototypeDefeated || !Controller || StickInput.IsNearlyZero()) return;
 	const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
 	AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), StickInput.Y);
 	AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), StickInput.X);
@@ -244,13 +262,14 @@ void AIFPlayableCharacter::ApplyTouchMove(FVector2D StickInput)
 
 void AIFPlayableCharacter::ApplyTouchLook(FVector2D LookDelta)
 {
+	if (bIsPrototypeDefeated) return;
 	AddControllerYawInput(LookDelta.X * 0.12f);
 	AddControllerPitchInput(-LookDelta.Y * 0.12f);
 }
 
 void AIFPlayableCharacter::LightAttack()
 {
-	if (AttackCooldown > 0.0f) return;
+	if (bIsPrototypeDefeated || AttackCooldown > 0.0f) return;
 	AttackCooldown = 0.28f;
 	TArray<FOverlapResult> Hits;
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(IFLightAttack), false, this);
@@ -264,7 +283,7 @@ void AIFPlayableCharacter::LightAttack()
 
 void AIFPlayableCharacter::HeavyAttack()
 {
-	if (AttackCooldown > 0.0f) return;
+	if (bIsPrototypeDefeated || AttackCooldown > 0.0f) return;
 	AttackCooldown = 0.72f;
 	TArray<FOverlapResult> Hits;
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(IFHeavyAttack), false, this);
@@ -278,13 +297,14 @@ void AIFPlayableCharacter::HeavyAttack()
 
 void AIFPlayableCharacter::Dodge()
 {
-	if (DodgeCooldown > 0.0f) return;
+	if (bIsPrototypeDefeated || DodgeCooldown > 0.0f) return;
 	DodgeCooldown = 0.85f;
 	LaunchCharacter(GetActorForwardVector() * 720.0f + FVector(0, 0, 65.0f), true, true);
 }
 
 void AIFPlayableCharacter::ToggleLockOn()
 {
+	if (bIsPrototypeDefeated) return;
 	if (LockedTarget.IsValid()) { LockedTarget.Reset(); return; }
 	TArray<AActor*> Enemies;
 	UGameplayStatics::GetAllActorsOfClass(this, AIFTrainingEnemy::StaticClass(), Enemies);
@@ -314,11 +334,13 @@ AIFElementalResource* AIFPlayableCharacter::FindNearbyResource() const
 
 void AIFPlayableCharacter::CastResource()
 {
+	if (bIsPrototypeDefeated) return;
 	if (AIFElementalResource* Resource = FindNearbyResource()) Resource->Launch(GetActorForwardVector() + FVector(0, 0, 0.22f), 1250.0f, this);
 }
 
 void AIFPlayableCharacter::ConsumeResource()
 {
+	if (bIsPrototypeDefeated) return;
 	if (AIFElementalResource* Resource = FindNearbyResource())
 	{
 		Health = FMath::Min(100.0f, Health + 26.0f);
@@ -328,6 +350,7 @@ void AIFPlayableCharacter::ConsumeResource()
 
 void AIFPlayableCharacter::CultivateResource()
 {
+	if (bIsPrototypeDefeated) return;
 	if (AIFElementalResource* Resource = FindNearbyResource())
 	{
 		++CultivatedResources;
@@ -337,11 +360,22 @@ void AIFPlayableCharacter::CultivateResource()
 
 void AIFPlayableCharacter::ReceivePrototypeHit(float Damage)
 {
+	if (bIsPrototypeDefeated) return;
 	Health = FMath::Max(0.0f, Health - Damage);
-	if (Health <= 0.0f) { Health = 100.0f; SetActorLocation(FVector(0, 0, 110)); }
+	if (Health <= 0.0f)
+	{
+		bIsPrototypeDefeated = true;
+		RespawnRemaining = 1.5f;
+		StopSprint();
+		GetCharacterMovement()->StopMovementImmediately();
+		GetCharacterMovement()->DisableMovement();
+		LockedTarget.Reset();
+		UE_LOG(LogTemp, Display, TEXT("InfernalFeast: player defeated; respawn in %.1f seconds"), RespawnRemaining);
+	}
 }
 
 void AIFPlayableCharacter::ApplyPrototypeHealing(float Amount)
 {
+	if (bIsPrototypeDefeated) return;
 	Health = FMath::Clamp(Health + FMath::Max(0.0f, Amount), 0.0f, 100.0f);
 }

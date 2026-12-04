@@ -13,7 +13,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] AVD reaches `/Game/Maps/L_Graybox`: blocked by UE 5.8.4 Vulkan RHI assertion `PSO->VulkanPipeline == 0` during startup. AVD OpenGL ES 3.1 fallback is below UE's supported ES 3.2 minimum. Physical Android startup is confirmed.
 - [x] Physical Android 16 / arm64 APK and OBB install; `GameActivity` launches and remains alive. UE writes a Vulkan pipeline cache on the phone.
 - [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, player health/progression, nearest-enemy health at 80/80, nearest essence `BLOOM`, eight action buttons and default touch sticks in landscape.
-- [x] Latest cooldown HUD package starts the game process and logs construction of the eight-button HUD plus all four starting resources; current capture is obscured by Android keyguard.
+- [x] Latest defeat/respawn package installs and launches on the physical Android 16 phone; the game window has focus and startup logs confirm the eight-button HUD and all four starting resources. Captured a visible startup frame at `Artifacts/Android/physical-defeat-startup.png`.
 - [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
 - [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
@@ -30,10 +30,11 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Lock-on selects and releases a valid target; camera behavior is readable.
 - [ ] Nearby resource can be launched, consumed or cultivated; confirm a thrown resource is marked spent and cannot be selected again.
 - [ ] Restart after defeat restores a valid playable state.
+- [ ] Confirm defeat shows the respawn countdown, blocks player actions, and restores full health and control at the original start point.
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
-Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB-injected action taps have not produced a logged action callback and sometimes precede a dark follow-up capture; action response and touch movement/look remain unverified.
+Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB-injected action taps have not produced a logged action callback; gameplay touch response and the defeat countdown/respawn sequence remain unverified by direct play.
 
 ## Vertical slice test areas
 

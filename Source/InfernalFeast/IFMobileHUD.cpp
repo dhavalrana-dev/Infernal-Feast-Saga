@@ -197,7 +197,14 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 	{
 		const float Health = FMath::Clamp(Character->GetPrototypeHealth(), 0.0f, 100.0f);
 		HealthBar->SetPercent(Health / 100.0f);
-		HealthLabel->SetText(FText::FromString(FString::Printf(TEXT("VITALITY  %.0f / 100"), Health)));
+		if (Character->IsPrototypeDefeated())
+		{
+			HealthLabel->SetText(FText::FromString(FString::Printf(TEXT("FALLEN  RETURNING IN %.1f"), Character->GetPrototypeRespawnRemaining())));
+		}
+		else
+		{
+			HealthLabel->SetText(FText::FromString(FString::Printf(TEXT("VITALITY  %.0f / 100"), Health)));
+		}
 		CultivateLabel->SetText(FText::FromString(FString::Printf(TEXT("SANCTUARY SEEDS  %d"), Character->GetCultivatedResources())));
 		if (MovePointer != INDEX_NONE) Character->ApplyTouchMove(MoveInput);
 	}

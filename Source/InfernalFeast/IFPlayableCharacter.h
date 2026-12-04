@@ -22,6 +22,8 @@ public:
 	void ApplyTouchMove(FVector2D StickInput);
 	void ApplyTouchLook(FVector2D LookDelta);
 	float GetPrototypeHealth() const { return Health; }
+	bool IsPrototypeDefeated() const { return bIsPrototypeDefeated; }
+	float GetPrototypeRespawnRemaining() const { return RespawnRemaining; }
 	int32 GetCultivatedResources() const { return CultivatedResources; }
 
 protected:
@@ -63,6 +65,9 @@ private:
 	float DodgeCooldown = 0.0f;
 	float WalkSpeed = 430.0f;
 	float SprintSpeed = 650.0f;
+	FTransform RespawnTransform = FTransform::Identity;
+	float RespawnRemaining = 0.0f;
+	bool bIsPrototypeDefeated = false;
 	UPROPERTY(Transient)
 	TObjectPtr<class UIFMobileHUD> MobileHUD;
 };
