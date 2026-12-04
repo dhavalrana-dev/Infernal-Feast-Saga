@@ -30,8 +30,12 @@ protected:
 private:
 	class UStaticMeshComponent* BodyMesh = nullptr;
 	class UStaticMeshComponent* HeadMesh = nullptr;
+	class UMaterialInstanceDynamic* BodyMaterial = nullptr;
+	FLinearColor BaseBodyColor = FLinearColor(0.24f, 0.07f, 0.10f);
 	float AttackCooldown = 0.0f;
 	float StunRemaining = 0.0f;
+	float HitFlashRemaining = 0.0f;
+	float HitFlashDuration = 0.16f;
 	EIFElement LastElement = EIFElement::Ember;
 	bool bHasLastElement = false;
 };

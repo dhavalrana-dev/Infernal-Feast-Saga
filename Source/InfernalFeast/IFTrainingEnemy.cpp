@@ -34,14 +34,23 @@ void AIFTrainingEnemy::BeginPlay()
 	CurrentHealth = MaxHealth;
 	if (BodyMesh)
 	{
-		UMaterialInstanceDynamic* Mat = BodyMesh->CreateAndSetMaterialInstanceDynamic(0);
-		if (Mat) Mat->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.24f, 0.07f, 0.10f));
+		BodyMaterial = BodyMesh->CreateAndSetMaterialInstanceDynamic(0);
+		if (BodyMaterial) BodyMaterial->SetVectorParameterValue(TEXT("Color"), BaseBodyColor);
 	}
 }
 
 void AIFTrainingEnemy::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (HitFlashRemaining > 0.0f)
+	{
+		HitFlashRemaining = FMath::Max(0.0f, HitFlashRemaining - DeltaSeconds);
+		if (BodyMaterial)
+		{
+			const float FlashAlpha = HitFlashDuration > 0.0f ? HitFlashRemaining / HitFlashDuration : 0.0f;
+			BodyMaterial->SetVectorParameterValue(TEXT("Color"), FMath::Lerp(BaseBodyColor, FLinearColor(1.0f, 0.72f, 0.58f), FlashAlpha));
+		}
+	}
 	if (StunRemaining > 0.0f)
 	{
 		StunRemaining = FMath::Max(0.0f, StunRemaining - DeltaSeconds);
@@ -66,7 +75,10 @@ void AIFTrainingEnemy::Tick(float DeltaSeconds)
 
 void AIFTrainingEnemy::ReceivePrototypeHit(float Damage)
 {
-	CurrentHealth -= FMath::Max(0.0f, Damage);
+	if (CurrentHealth <= 0.0f || Damage <= 0.0f) return;
+	CurrentHealth = FMath::Max(0.0f, CurrentHealth - Damage);
+	HitFlashRemaining = HitFlashDuration;
+	if (BodyMaterial) BodyMaterial->SetVectorParameterValue(TEXT("Color"), FLinearColor(1.0f, 0.72f, 0.58f));
 	if (CurrentHealth <= 0.0f) Destroy();
 }
 

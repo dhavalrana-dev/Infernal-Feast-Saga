@@ -15,6 +15,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, player health/progression, nearest-enemy health at 80/80, nearest essence `BLOOM`, eight action buttons and default touch sticks in landscape.
 - [x] Latest defeat/respawn package installs and launches on the physical Android 16 phone; the game window has focus and startup logs confirm the eight-button HUD and all four starting resources. Captured a visible startup frame at `Artifacts/Android/physical-defeat-startup.png`.
 - [x] Reaction-feedback package compiles for Android arm64, installs and launches on the physical phone; the arena and existing HUD remain visible. Pair activation and the timed reaction banner still need a gameplay interaction check.
+- [x] Enemy hit-feedback package compiles, installs and launches on the physical Android 16 phone; startup logs confirm the HUD and four resources. The enemy flash itself awaits a combat interaction check.
 - [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
 - [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
@@ -28,6 +29,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Exercise configured element-pair reactions on the device and confirm their damage, stun and healing outcomes.
 - [ ] Confirm a successful element pair displays its named reaction banner briefly without obscuring the enemy or touch controls.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
+- [ ] Confirm melee and thrown-resource hits produce a brief enemy hit flash and that it returns to its base appearance.
 - [ ] Dodge respects cooldown and resolves without floor penetration.
 - [ ] Lock-on selects and releases a valid target; camera behavior is readable.
 - [ ] Nearby resource can be launched, consumed or cultivated; confirm a thrown resource is marked spent and cannot be selected again.
