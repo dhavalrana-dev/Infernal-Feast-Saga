@@ -47,6 +47,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> ResourceHintLabel;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> CultivateLabel;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UButton>> ActionButtons;
+	UPROPERTY(Transient) TArray<TObjectPtr<class UTextBlock>> ActionButtonLabels;
 	TWeakObjectPtr<class AIFTrainingEnemy> HUDTrackedEnemy;
 
 	int32 MovePointer = INDEX_NONE;
@@ -57,4 +58,5 @@ private:
 	float StickRadius = 105.0f;
 	float EnemyRefreshRemaining = 0.0f;
 	float ResourceRefreshRemaining = 0.0f;
+	float CooldownDisplayRefreshRemaining = 0.0f;
 };

@@ -20,6 +20,7 @@ TSharedRef<SWidget> UIFMobileHUD::RebuildWidget()
 	if (!WidgetTree->RootWidget || ActionButtons.IsEmpty())
 	{
 		ActionButtons.Reset();
+		ActionButtonLabels.Reset();
 		BuildLayout();
 	}
 	return Super::RebuildWidget();
@@ -31,6 +32,7 @@ void UIFMobileHUD::NativeConstruct()
 	if (!WidgetTree->RootWidget || ActionButtons.IsEmpty())
 	{
 		ActionButtons.Reset();
+		ActionButtonLabels.Reset();
 		BuildLayout();
 	}
 	if (WidgetTree->RootWidget) WidgetTree->RootWidget->SetVisibility(ESlateVisibility::Visible);
@@ -167,6 +169,7 @@ UButton* UIFMobileHUD::MakeActionButton(const FText& Label, FVector2D Position, 
 	Text->SetColorAndOpacity(FSlateColor(FLinearColor::White));
 	Text->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 14, FName("Bold")));
 	Button->AddChild(Text);
+	ActionButtonLabels.Add(Text);
 	UCanvasPanelSlot* ButtonSlot = GameplayCanvas->AddChildToCanvas(Button);
 	if (ButtonSlot)
 	{
@@ -197,6 +200,31 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 		HealthLabel->SetText(FText::FromString(FString::Printf(TEXT("VITALITY  %.0f / 100"), Health)));
 		CultivateLabel->SetText(FText::FromString(FString::Printf(TEXT("SANCTUARY SEEDS  %d"), Character->GetCultivatedResources())));
 		if (MovePointer != INDEX_NONE) Character->ApplyTouchMove(MoveInput);
+	}
+
+	CooldownDisplayRefreshRemaining -= InDeltaTime;
+	if (CooldownDisplayRefreshRemaining <= 0.0f)
+	{
+		if (AIFPlayableCharacter* Character = GetPlayerCharacter(); Character && ActionButtonLabels.Num() >= 3)
+		{
+			auto UpdateCooldownLabel = [this](int32 ButtonIndex, float Remaining)
+			{
+				if (Remaining > 0.0f)
+				{
+					const float DisplaySeconds = FMath::CeilToFloat(Remaining * 10.0f) / 10.0f;
+					ActionButtonLabels[ButtonIndex]->SetText(FText::FromString(FString::Printf(TEXT("%.1fs"), DisplaySeconds)));
+				}
+				else
+				{
+					const TCHAR* ReadyLabels[] = { TEXT("LIGHT"), TEXT("HEAVY"), TEXT("DODGE") };
+					ActionButtonLabels[ButtonIndex]->SetText(FText::FromString(ReadyLabels[ButtonIndex]));
+				}
+			};
+			UpdateCooldownLabel(0, Character->AttackCooldown);
+			UpdateCooldownLabel(1, Character->AttackCooldown);
+			UpdateCooldownLabel(2, Character->DodgeCooldown);
+		}
+		CooldownDisplayRefreshRemaining = 0.1f;
 	}
 
 	EnemyRefreshRemaining -= InDeltaTime;
