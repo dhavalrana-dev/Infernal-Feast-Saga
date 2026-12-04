@@ -53,4 +53,15 @@ Combat: hit windows, interruption, parry/perfect dodge, target switching, boss p
 
 ## Reporting
 
+### Phase 1 Android check — Root Snare against two fiends
+
+On a physical Android 16 phone running arm64 Development commit `e2b0281`, start a fresh arena for each run. In the Unreal development console, use `BugItGo 290 290 120 0 0 0` for the nearby setup or `BugItGo -650 -650 120 0 0 0` for the distant setup. Run `summon /Script/InfernalFeast.IFTrainingEnemy`, then return with `BugItGo 0 0 110 0 0 0`. Tap Lock, cast Bloom, then cast Tide. Use `getall IFTrainingEnemy CurrentHealth` before casting and after each impact to track each actor independently.
+
+| Second fiend placement | Direct target health | Other fiend health | Stun starts on second impact |
+|---|---|---|---|
+| Near the original fiend | 80 → 56 → 22 | 80 → 80 → 70 | Both at game time 11.542 s |
+| Across the arena | 80 → 56 → 22 | 80 → 80 → 80 | Only the direct target at 11.664 s |
+
+The nearby fiend took the configured 10 reaction damage and received the 0.9-second stun. These runs cover two placements. The exact 210 cm radius boundary remains unmeasured.
+
 Record command, engine/build version, device model/OS, scenario, result and logs. Mark hardware checks pending if no target device is available; never infer physical device performance from desktop runs.
