@@ -41,8 +41,8 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] On the physical Android phone, ADB taps acquired and released the training enemy. At melee range the locked health bar showed 62/80 after Light and 28/80 after Heavy. Releasing lock restored the nearest-enemy label.
 - [ ] With two enemies inside melee reach, confirm only the locked enemy takes damage. Assess camera readability while steering with direct touch.
 - [ ] Nearby resource can be launched, consumed or cultivated; confirm a thrown resource is marked spent and cannot be selected again.
-- [ ] Restart after defeat restores a valid playable state.
-- [ ] Confirm defeat shows the respawn countdown, blocks player actions, and restores full health and control at the original start point.
+- [x] On physical Android 16, set vitality to 8 in the development console and move near the fiend with `BugItGo 350 140 110 0 0 0`. A normal fiend strike caused defeat. The HUD showed `FALLEN RETURNING IN 1.2` during the countdown. The log recorded a return to the graybox start 1.497 seconds after defeat, and vitality returned to 100. An ADB tap on Cultivate after respawn earned one seed from Bloom.
+- [ ] Verify movement, attacks and resource actions are blocked during the defeat countdown. In the handset run above, the early Cultivate tap had no logged callback and the seed count stayed at zero.
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
