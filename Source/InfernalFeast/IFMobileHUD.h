@@ -42,8 +42,11 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UCanvasPanel> GameplayCanvas;
 	UPROPERTY(Transient) TObjectPtr<class UProgressBar> HealthBar;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> HealthLabel;
+	UPROPERTY(Transient) TObjectPtr<class UProgressBar> EnemyHealthBar;
+	UPROPERTY(Transient) TObjectPtr<class UTextBlock> EnemyHealthLabel;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> CultivateLabel;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UButton>> ActionButtons;
+	TWeakObjectPtr<class AIFTrainingEnemy> HUDTrackedEnemy;
 
 	int32 MovePointer = INDEX_NONE;
 	int32 LookPointer = INDEX_NONE;
@@ -51,4 +54,5 @@ private:
 	FVector2D LastLookPosition = FVector2D::ZeroVector;
 	FVector2D MoveInput = FVector2D::ZeroVector;
 	float StickRadius = 105.0f;
+	float EnemyRefreshRemaining = 0.0f;
 };

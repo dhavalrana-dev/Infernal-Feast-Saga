@@ -1,6 +1,7 @@
 #include "IFMobileHUD.h"
 
 #include "IFPlayableCharacter.h"
+#include "IFTrainingEnemy.h"
 #include "Components/Border.h"
 #include "Components/Button.h"
 #include "Components/CanvasPanel.h"
@@ -10,6 +11,7 @@
 #include "Components/TextBlock.h"
 #include "Components/Widget.h"
 #include "Blueprint/WidgetTree.h"
+#include "EngineUtils.h"
 #include "Widgets/SWidget.h"
 
 TSharedRef<SWidget> UIFMobileHUD::RebuildWidget()
@@ -81,6 +83,28 @@ void UIFMobileHUD::BuildLayout()
 	HealthSlot->SetAnchors(FAnchors(0.0f, 0.0f, 0.0f, 0.0f));
 	HealthSlot->SetPosition(FVector2D(32.0f, 55.0f));
 	HealthSlot->SetSize(FVector2D(240.0f, 14.0f));
+
+	EnemyHealthLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("EnemyHealthLabel"));
+	EnemyHealthLabel->SetText(FText::FromString(TEXT("NEAREST FIEND  80 / 80")));
+	EnemyHealthLabel->SetJustification(ETextJustify::Center);
+	EnemyHealthLabel->SetColorAndOpacity(FSlateColor(FLinearColor(1.0f, 0.77f, 0.72f)));
+	EnemyHealthLabel->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 18, FName("Bold")));
+	UCanvasPanelSlot* EnemyTextSlot = GameplayCanvas->AddChildToCanvas(EnemyHealthLabel);
+	EnemyTextSlot->SetAnchors(FAnchors(0.5f, 0.0f, 0.5f, 0.0f));
+	EnemyTextSlot->SetAlignment(FVector2D(0.5f, 0.0f));
+	EnemyTextSlot->SetPosition(FVector2D(0.0f, 24.0f));
+	EnemyTextSlot->SetSize(FVector2D(360.0f, 28.0f));
+
+	EnemyHealthBar = WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(), TEXT("EnemyHealthBar"));
+	EnemyHealthBar->SetPercent(1.0f);
+	EnemyHealthBar->SetFillColorAndOpacity(FLinearColor(0.70f, 0.12f, 0.14f));
+	UCanvasPanelSlot* EnemyHealthSlot = GameplayCanvas->AddChildToCanvas(EnemyHealthBar);
+	EnemyHealthSlot->SetAnchors(FAnchors(0.5f, 0.0f, 0.5f, 0.0f));
+	EnemyHealthSlot->SetAlignment(FVector2D(0.5f, 0.0f));
+	EnemyHealthSlot->SetPosition(FVector2D(0.0f, 55.0f));
+	EnemyHealthSlot->SetSize(FVector2D(360.0f, 14.0f));
+	EnemyHealthLabel->SetVisibility(ESlateVisibility::Collapsed);
+	EnemyHealthBar->SetVisibility(ESlateVisibility::Collapsed);
 
 	CultivateLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("CultivateCount"));
 	CultivateLabel->SetText(FText::FromString(TEXT("SANCTUARY SEEDS  0")));
@@ -161,6 +185,39 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 		HealthLabel->SetText(FText::FromString(FString::Printf(TEXT("VITALITY  %.0f / 100"), Health)));
 		CultivateLabel->SetText(FText::FromString(FString::Printf(TEXT("SANCTUARY SEEDS  %d"), Character->GetCultivatedResources())));
 		if (MovePointer != INDEX_NONE) Character->ApplyTouchMove(MoveInput);
+	}
+
+	EnemyRefreshRemaining -= InDeltaTime;
+	if (!HUDTrackedEnemy.IsValid() || EnemyRefreshRemaining <= 0.0f)
+	{
+		HUDTrackedEnemy.Reset();
+		float ClosestDistanceSquared = FMath::Square(1800.0f);
+		if (AIFPlayableCharacter* Character = GetPlayerCharacter())
+		{
+			for (TActorIterator<AIFTrainingEnemy> It(GetWorld()); It; ++It)
+			{
+				const float DistanceSquared = FVector::DistSquared(Character->GetActorLocation(), It->GetActorLocation());
+				if (DistanceSquared < ClosestDistanceSquared)
+				{
+					ClosestDistanceSquared = DistanceSquared;
+					HUDTrackedEnemy = *It;
+				}
+			}
+		}
+		EnemyRefreshRemaining = 0.5f;
+	}
+
+	if (AIFTrainingEnemy* Enemy = HUDTrackedEnemy.Get())
+	{
+		EnemyHealthLabel->SetText(FText::FromString(FString::Printf(TEXT("NEAREST FIEND  %.0f / %.0f"), Enemy->GetCurrentHealth(), Enemy->GetMaxHealth())));
+		EnemyHealthBar->SetPercent(Enemy->GetHealthPercent());
+		EnemyHealthLabel->SetVisibility(ESlateVisibility::HitTestInvisible);
+		EnemyHealthBar->SetVisibility(ESlateVisibility::HitTestInvisible);
+	}
+	else
+	{
+		EnemyHealthLabel->SetVisibility(ESlateVisibility::Collapsed);
+		EnemyHealthBar->SetVisibility(ESlateVisibility::Collapsed);
 	}
 }
 

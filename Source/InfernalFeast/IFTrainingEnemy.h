@@ -17,6 +17,9 @@ public:
 	void ReceivePrototypeHit(float Damage);
 	void ApplyElement(EIFElement Element, class AIFPlayableCharacter* Source);
 	void ApplyPrototypeStun(float Seconds);
+	float GetCurrentHealth() const { return CurrentHealth; }
+	float GetMaxHealth() const { return MaxHealth; }
+	float GetHealthPercent() const { return MaxHealth > 0.0f ? CurrentHealth / MaxHealth : 0.0f; }
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Prototype|Combat")

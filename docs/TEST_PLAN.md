@@ -12,7 +12,8 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Full Android cooked package creates `InfernalFeast-arm64.apk` and its OBB; installation succeeds on the Pixel_10_Pro_XL AVD.
 - [ ] AVD reaches `/Game/Maps/L_Graybox`: blocked by UE 5.8.4 Vulkan RHI assertion `PSO->VulkanPipeline == 0` during startup. AVD OpenGL ES 3.1 fallback is below UE's supported ES 3.2 minimum. Physical Android startup is confirmed.
 - [x] Physical Android 16 / arm64 APK and OBB install; `GameActivity` launches and remains alive. UE writes a Vulkan pipeline cache on the phone.
-- [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, the health/progression HUD, eight action buttons and the default touch sticks in landscape.
+- [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, the player health/progression HUD, nearest-enemy health at 80/80, eight action buttons and the default touch sticks in landscape.
+- [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
 - [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
