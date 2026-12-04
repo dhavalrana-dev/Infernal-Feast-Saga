@@ -7,12 +7,15 @@
 struct FGeometry;
 struct FPointerEvent;
 
-UCLASS()
+UCLASS(Config=Game)
 class INFERNALFEAST_API UIFMobileHUD : public UUserWidget
 {
 	GENERATED_BODY()
 
 public:
+	UPROPERTY(Config, EditAnywhere, Category="Mobile")
+	bool bLeftHandedLayout = false;
+
 	virtual TSharedRef<SWidget> RebuildWidget() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;

@@ -16,6 +16,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
+- [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
 - [ ] On device, Consume/Cast/Cultivate each consume one nearby resource and produce distinct expected outcomes.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.

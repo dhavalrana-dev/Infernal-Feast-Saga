@@ -94,7 +94,9 @@ void UIFMobileHUD::BuildLayout()
 	CountSlot->SetSize(FVector2D(280.0f, 30.0f));
 
 	UTextBlock* MoveHint = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("MoveHint"));
-	MoveHint->SetText(FText::FromString(TEXT("TOUCH + DRAG TO MOVE     DRAG RIGHT SIDE TO LOOK")));
+	MoveHint->SetText(FText::FromString(bLeftHandedLayout
+		? TEXT("DRAG RIGHT SIDE TO MOVE     TOUCH + DRAG LEFT SIDE TO LOOK")
+		: TEXT("TOUCH + DRAG TO MOVE     DRAG RIGHT SIDE TO LOOK")));
 	MoveHint->SetColorAndOpacity(FSlateColor(FLinearColor(0.78f, 0.78f, 0.78f, 0.72f)));
 	MoveHint->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 13));
 	UCanvasPanelSlot* HintSlot = GameplayCanvas->AddChildToCanvas(MoveHint);
@@ -132,9 +134,12 @@ UButton* UIFMobileHUD::MakeActionButton(const FText& Label, FVector2D Position, 
 	UCanvasPanelSlot* ButtonSlot = GameplayCanvas->AddChildToCanvas(Button);
 	if (ButtonSlot)
 	{
-		ButtonSlot->SetAnchors(FAnchors(1.0f, 1.0f, 1.0f, 1.0f));
-		ButtonSlot->SetAlignment(FVector2D(1.0f, 1.0f));
-		ButtonSlot->SetPosition(Position);
+		const float HorizontalOffset = bLeftHandedLayout ? -Position.X : Position.X;
+		const float HorizontalAnchor = bLeftHandedLayout ? 0.0f : 1.0f;
+		const float HorizontalAlignment = bLeftHandedLayout ? 0.0f : 1.0f;
+		ButtonSlot->SetAnchors(FAnchors(HorizontalAnchor, 1.0f, HorizontalAnchor, 1.0f));
+		ButtonSlot->SetAlignment(FVector2D(HorizontalAlignment, 1.0f));
+		ButtonSlot->SetPosition(FVector2D(HorizontalOffset, Position.Y));
 		ButtonSlot->SetSize(FVector2D(82.0f, 76.0f));
 	}
 	ActionButtons.Add(Button);
@@ -166,14 +171,16 @@ FReply UIFMobileHUD::NativeOnTouchStarted(const FGeometry& InGeometry, const FPo
 	const int32 Pointer = InGestureEvent.GetPointerIndex();
 	UE_LOG(LogTemp, Display, TEXT("InfernalFeast touch start pointer=%d local=(%.1f,%.1f) size=(%.1f,%.1f)"),
 		Pointer, Local.X, Local.Y, Size.X, Size.Y);
-	if (Local.X < Size.X * 0.46f && Local.Y > Size.Y * 0.28f && MovePointer == INDEX_NONE)
+	const bool bInMoveZone = bLeftHandedLayout ? Local.X > Size.X * 0.54f : Local.X < Size.X * 0.46f;
+	const bool bInLookZone = bLeftHandedLayout ? Local.X < Size.X * 0.50f : Local.X > Size.X * 0.50f;
+	if (bInMoveZone && Local.Y > Size.Y * 0.28f && MovePointer == INDEX_NONE)
 	{
 		MovePointer = Pointer;
 		MoveOrigin = Local;
 		MoveInput = FVector2D::ZeroVector;
 		return FReply::Handled().CaptureMouse(GetCachedWidget().ToSharedRef());
 	}
-	if (Local.X > Size.X * 0.50f && Local.Y < Size.Y * 0.70f && LookPointer == INDEX_NONE)
+	if (bInLookZone && Local.Y < Size.Y * 0.70f && LookPointer == INDEX_NONE)
 	{
 		LookPointer = Pointer;
 		LastLookPosition = Local;

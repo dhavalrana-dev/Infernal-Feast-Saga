@@ -14,7 +14,7 @@ Deliver the first Android-first playable loop in the graybox arena. Desktop targ
 |---|---|---|
 | P1.1 Graybox movement, melee, dodge, throwable resources and pair reactions | Implemented; runtime checks pending | Attack and dodge cooldown recovery is compiled into the current Android package. Test movement, combat and reactions on the physical Android phone. |
 | P1.2 Enhanced Input desktop/gamepad context | Implemented; hands-on check pending | Runtime context is compiled. Keep as a development/controller path, not the mobile acceptance path. |
-| P1.3 Landscape touch HUD and touch zones | Android visual startup passed; touch behavior pending | HUD renders with health/progression, left drag movement, right drag camera and action buttons. ADB-injected taps do not log an action callback and are inconclusive; verify direct touch, multitouch and safe areas. |
+| P1.3 Landscape touch HUD and touch zones | Android visual startup passed; touch behavior pending | HUD renders with health/progression, left drag movement, right drag camera and action buttons. A config-driven left-handed layout mirrors action buttons and swaps move/look zones; both layouts still need direct-touch validation. ADB-injected taps are inconclusive. |
 | P1.4 Android toolchain and first package | Complete | Android arm64 target compiled with SDK Platform 36, Build Tools 36.0.0, NDK r28c and Java 21. Full cooked APK+OBB archived to `Artifacts/Android`; repeatable command is `Scripts/BuildAndroid.ps1`. |
 | P1.5 Mobile combat usability and phase gate | Physical startup visual passed; gameplay controls pending | APK and OBB are installed on the physical arm64 Android 16 phone. `GameActivity` renders the arena and HUD and UE writes its Vulkan device cache. ADB-injected taps have not produced action callbacks; validate controls, combat and resource interactions with direct handset touch. The Pixel_10_Pro_XL AVD still exits on a UE 5.8.4 Vulkan pipeline assertion. |
 
@@ -34,7 +34,7 @@ Approve first-region look, source/create assets with provenance, production char
 
 ## Phase 4 — Mobile UX and accessibility
 
-Polish the Phase 1 touch baseline with left-handed layouts, remapping, accessibility, responsive screens and controller support as practical.
+Polish the Phase 1 touch baseline with runtime left-handed layout selection, remapping, accessibility, responsive screens and controller support as practical. A config-level left-handed layout is implemented as groundwork.
 
 **Gate:** validated on multiple phone aspect ratios and controller/touch paths.
 
