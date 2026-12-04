@@ -21,6 +21,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Verify action-button hit areas and effects with direct finger input; ADB touchscreen tap now produces the Light callback after explicit GameAndUI routing.
 - [x] Fresh physical Android launch logs GameAndUI with touch/click enabled; ADB touchscreen tap reaches Light action callback and swipes enter the configured move and look zones.
 - [ ] Confirm direct-finger movement and right-side camera drag work together with multitouch and feel reliable.
+- [x] On physical Android 16, send a 1.2-second ADB swipe from (100, 500) to (470, 500), then swipe back. Guardian capsule reads showed Y at 0 cm before input, 392.6 cm after the rightward swipe, and −21.1 cm after the leftward swipe. Capsule height stayed at 64.15 cm.
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
