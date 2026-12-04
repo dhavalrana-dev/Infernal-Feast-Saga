@@ -17,6 +17,7 @@ public:
 	void ReceivePrototypeHit(float Damage);
 	void ApplyElement(EIFElement Element, class AIFPlayableCharacter* Source);
 	void ApplyPrototypeStun(float Seconds);
+	bool IsStunned() const { return StunRemaining > 0.0f; }
 	bool IsAttackTelegraphing() const { return AttackTelegraphRemaining > 0.0f; }
 	float GetCurrentHealth() const { return CurrentHealth; }
 	float GetMaxHealth() const { return MaxHealth; }
