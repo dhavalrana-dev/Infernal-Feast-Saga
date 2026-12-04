@@ -4,7 +4,7 @@ Record measured results only. Do not infer device performance from desktop runs 
 
 ## Status
 
-No performance measurement has been taken yet. The arm64 Development build installs and runs on one physical phone (ADB model `23127PN0CG`, Android 16 / API 36), but frame time, memory, frame pacing and thermals have not been captured. The Pixel_10_Pro_XL emulator cannot be used: it fails during UE 5.8.4 Vulkan initialization.
+The arm64 Development build runs on one physical phone (ADB model `23127PN0CG`, Android 16 / API 36). The compositor baseline below covers a short idle session. Sustained performance and thermals remain open. The Pixel_10_Pro_XL emulator fails during UE 5.8.4 Vulkan initialization.
 
 ## Targets (from the technical design)
 
