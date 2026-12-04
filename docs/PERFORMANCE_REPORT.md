@@ -4,7 +4,7 @@ Record measured results only. Do not infer device performance from desktop runs 
 
 ## Status
 
-The arm64 Development build runs on one physical phone (ADB model `23127PN0CG`, Android 16 / API 36). The compositor baseline below covers a short idle session. Sustained performance and thermals remain open. The Pixel_10_Pro_XL emulator fails during UE 5.8.4 Vulkan initialization.
+Short foreground idle runs on a physical Android 16 phone (ADB model `23127PN0CG`) established baselines for process memory and frame presentation cadence. CPU and GPU frame times, repeated-run memory growth, and sustained gameplay performance and thermals still need measurement. The Pixel_10_Pro_XL emulator fails during UE 5.8.4 Vulkan initialization.
 
 ## Targets (from the technical design)
 
@@ -22,7 +22,7 @@ Device profiles are planned as Entry, Mid, High and Flagship. None are configure
 
 | Date | Build / commit | Device / OS | Scenario | CPU ms | GPU ms | Memory | Frame pacing | Thermal | Tool |
 |---|---|---|---|---:|---:|---|---|---|---|
-| — | — | — | No measurements yet | — | — | — | — | — | — |
+| 2026-12-04 | arm64 Development, `e2b0281` gameplay build | `23127PN0CG`, Android 16 / API 36 | Fresh process, foreground graybox idle, samples at approximately 15, 25 and 35 s after launch | — | — | PSS 486,241 / 481,560 / 481,371 KiB. RSS 663,256 / 658,752 / 658,524 KiB | — | — | `adb shell dumpsys meminfo com.YourCompany.InfernalFeast` |
 
 ## Method
 
@@ -36,4 +36,4 @@ Use `stat unit`, `stat fps`, Unreal Insights and Android GPU and system profilin
 
 ## Package size
 
-Not recorded. Record the APK and OBB sizes from `Artifacts/Android` on the next package build.
+Local development artifacts measured on 2026-12-04 totaled 166,226,643 bytes (166.23 MB). The APK was 116,399,202 bytes and the OBB was 49,827,441 bytes. Store delivery size remains unmeasured.
