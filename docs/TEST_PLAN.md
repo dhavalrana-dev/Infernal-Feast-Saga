@@ -25,8 +25,8 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
 - [ ] Confirm attack and dodge buttons show countdowns while cooling down and restore their action labels when ready.
-- [ ] On device, Consume/Cast/Cultivate each consume one nearby resource and produce distinct expected outcomes.
-- [ ] Confirm the HUD essence hint updates after movement or a resource choice, including the no-resource-in-reach state.
+- [x] On physical Android 16, set guardian health to 60 in the development console, then tap Consume on Bloom. Vitality rose to 86 and seeds stayed at zero. Cultivate on Tide and then Spark raised seeds to one and two while vitality stayed at 86. After each choice, `getall IFElementalResource Element` showed only the selected orb had disappeared. The locked Cast checks below cover the projectile outcome.
+- [x] The essence hint advanced from Bloom to Tide to Spark to `NO RESOURCE IN REACH`. With only Ember left outside reach, tapping Cultivate, Consume and Cast again left Ember present, vitality at 86, seeds at two and the fiend at full health.
 - [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
 - [x] On the physical Android 16 phone, acquire Lock from the starting position and tap Cast twice. Bloom reduced fiend health from 80 to 56. Tide reduced it to 22, consistent with a second 24-damage hit plus 10 Root Snare damage. The essence hint advanced from Bloom to Tide to no resource in reach.
 - [x] The HUD displayed `ROOT SNARE!` after the second impact and cleared it afterward. The Unreal log recorded the reaction on the training enemy.
