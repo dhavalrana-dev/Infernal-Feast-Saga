@@ -18,4 +18,6 @@ private:
 	void SpawnGraybox();
 	void SpawnBlock(const FVector& Location, const FVector& Scale, const FLinearColor& Color);
 	bool bGrayboxSpawned = false;
+	UPROPERTY(Transient)
+	TObjectPtr<class UMaterialInterface> GrayboxMaterial;
 };
