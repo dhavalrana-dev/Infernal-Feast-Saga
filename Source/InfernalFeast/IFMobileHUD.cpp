@@ -164,6 +164,8 @@ FReply UIFMobileHUD::NativeOnTouchStarted(const FGeometry& InGeometry, const FPo
 	const FVector2D Local = InGeometry.AbsoluteToLocal(InGestureEvent.GetScreenSpacePosition());
 	const FVector2D Size = InGeometry.GetLocalSize();
 	const int32 Pointer = InGestureEvent.GetPointerIndex();
+	UE_LOG(LogTemp, Display, TEXT("InfernalFeast touch start pointer=%d local=(%.1f,%.1f) size=(%.1f,%.1f)"),
+		Pointer, Local.X, Local.Y, Size.X, Size.Y);
 	if (Local.X < Size.X * 0.46f && Local.Y > Size.Y * 0.28f && MovePointer == INDEX_NONE)
 	{
 		MovePointer = Pointer;
@@ -217,12 +219,12 @@ FReply UIFMobileHUD::NativeOnTouchEnded(const FGeometry& InGeometry, const FPoin
 	return Super::NativeOnTouchEnded(InGeometry, InGestureEvent);
 }
 
-void UIFMobileHUD::OnLightPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->LightAttack(); }
-void UIFMobileHUD::OnHeavyPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->HeavyAttack(); }
-void UIFMobileHUD::OnDodgePressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->Dodge(); }
-void UIFMobileHUD::OnSprintPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->StartSprint(); }
+void UIFMobileHUD::OnLightPressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Light")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->LightAttack(); }
+void UIFMobileHUD::OnHeavyPressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Heavy")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->HeavyAttack(); }
+void UIFMobileHUD::OnDodgePressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Dodge")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->Dodge(); }
+void UIFMobileHUD::OnSprintPressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Sprint")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->StartSprint(); }
 void UIFMobileHUD::OnSprintReleased() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->StopSprint(); }
-void UIFMobileHUD::OnLockPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->ToggleLockOn(); }
-void UIFMobileHUD::OnCastPressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->CastResource(); }
-void UIFMobileHUD::OnConsumePressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->ConsumeResource(); }
-void UIFMobileHUD::OnCultivatePressed() { if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->CultivateResource(); }
+void UIFMobileHUD::OnLockPressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Lock")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->ToggleLockOn(); }
+void UIFMobileHUD::OnCastPressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Cast")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->CastResource(); }
+void UIFMobileHUD::OnConsumePressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Consume")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->ConsumeResource(); }
+void UIFMobileHUD::OnCultivatePressed() { UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Cultivate")); if (AIFPlayableCharacter* C = GetPlayerCharacter()) C->CultivateResource(); }

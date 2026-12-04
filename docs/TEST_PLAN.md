@@ -13,7 +13,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] AVD reaches `/Game/Maps/L_Graybox`: blocked by UE 5.8.4 Vulkan RHI assertion `PSO->VulkanPipeline == 0` during startup. AVD OpenGL ES 3.1 fallback is below UE's supported ES 3.2 minimum. Physical Android startup is confirmed.
 - [x] Physical Android 16 / arm64 APK and OBB install; `GameActivity` launches and remains alive. UE writes a Vulkan pipeline cache on the phone.
 - [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, the health/progression HUD, eight action buttons and the default touch sticks in landscape.
-- [ ] Confirm action-button input on-device. ADB taps on Light and Cast have produced black follow-up captures with the app process still alive; an empty-area tap preserves the rendered frame. This does not confirm the action result and needs investigation or a direct handset touch check.
+- [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
@@ -26,7 +26,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
-Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. Automated ADB action-button taps produce a black follow-up capture while the app process remains alive; action response and touch movement/look remain unverified.
+Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB-injected action taps have not produced a logged action callback and sometimes precede a dark follow-up capture; action response and touch movement/look remain unverified.
 
 ## Vertical slice test areas
 

@@ -97,3 +97,16 @@ P1.4 Android compile/package is complete. P1.5 remains pending: the AVD has a Vu
 - UE log confirms `/Game/Maps/L_Graybox` loads with `IFGrayboxGameMode`, the mobile HUD is constructed with eight action buttons, and Vulkan initializes on the physical phone.
 - An empty-area ADB tap preserves the rendered frame. ADB taps on Light and Cast are followed by a black screenshot with the app process still alive; restarting restores the visible scene. Treat action buttons, movement/look, combat and resource interactions as unverified until this touch/capture anomaly is investigated and input is checked directly on the handset.
 - AVD launch remains blocked by the UE 5.8.4 Vulkan pipeline assertion; the supported-device physical launch is now the primary runtime path.
+
+## 2026-12-04 — Android touch input diagnosis
+
+### Completed
+
+- Added low-volume Unreal log messages for HUD touch coordinates and action-button callbacks to make the physical input path observable.
+- Confirmed the standard game-and-UI input-mode experiment made the follow-up startup capture dark; reverted it. The final installed build has the prior input mode and a fresh launch renders the arena and HUD.
+- Rebuilt the full Android arm64 APK+OBB successfully and installed the updated APK over the existing install. Cooked assets did not change, so the existing OBB remained valid.
+
+### Verification and remaining task
+
+- Fresh physical launch logs the map and HUD construction and shows the arena, HUD and touch sticks.
+- ADB-injected button taps have not emitted the new action callback logs. Some follow-up captures are dark, and one attempt showed Android pause/focus events; later attempts kept the game foregrounded. Treat ADB taps as inconclusive and verify with direct handset touch before accepting the input path.
