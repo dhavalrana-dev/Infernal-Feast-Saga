@@ -32,6 +32,12 @@ On 2026-12-04, sample the arm64 Development build (`e2b0281`) for 30 seconds wit
 
 The layer reported 1,816 frames, one dropped frame and one janky frame out of 1,815 timeline frames. The present-to-present histogram counted 1 interval in the 8 ms bucket, 1,814 in the 16 ms bucket and 1 in the 24 ms bucket. The layer requested 60 FPS. TimeStats separately flagged application buffer stuffing on 1,815 timeline frames. This short sample measures presentation cadence. CPU and GPU render times, input latency and sustained play remain unmeasured.
 
+### Android scripted gameplay sample
+
+On the same device and build, capture 30.02 seconds after a fresh launch using the same SurfaceFlinger TimeStats method. Send Lock, two Cast taps and Unlock, then repeat nine cycles of opposing movement and camera swipes followed by Light and Dodge taps. This is a short scripted input load. It does not establish sustained combat or confirm every tap landed a hit.
+
+The game layer reported 1,812 frames and zero drops. Present-to-present buckets were 8 ms (13), 16 ms (1,787), 24 ms (8) and 25 ms (4). SurfaceFlinger attributed all 16 reported janky frames out of 1,811 timeline frames to compositor scheduling and flagged buffer stuffing on all 1,811. The short idle sample reported one janky frame. Engine CPU and GPU timing and thermal behavior remain unmeasured.
+
 Use `stat unit`, `stat fps`, Unreal Insights and Android GPU and system profiling tools where available. For each run, record the command, build configuration, commit, device model, OS version, scenario, duration and results. Repeat runs to check memory growth and thermal behavior.
 
 ## Package size
