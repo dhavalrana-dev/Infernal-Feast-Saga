@@ -38,6 +38,7 @@ protected:
 	void LookUp(const FInputActionValue& Value);
 	void LightAttack();
 	void HeavyAttack();
+	void PerformMeleeAttack(float Cooldown, float ForwardOffset, float Radius, float Damage);
 	void Dodge();
 	void StartSprint();
 	void StopSprint();

@@ -278,29 +278,39 @@ void AIFPlayableCharacter::ApplyTouchLook(FVector2D LookDelta)
 
 void AIFPlayableCharacter::LightAttack()
 {
-	if (bIsPrototypeDefeated || AttackCooldown > 0.0f) return;
-	AttackCooldown = 0.28f;
-	TArray<FOverlapResult> Hits;
-	FCollisionQueryParams Params(SCENE_QUERY_STAT(IFLightAttack), false, this);
-	GetWorld()->OverlapMultiByChannel(Hits, GetActorLocation() + GetActorForwardVector() * 120.0f,
-		FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(155.0f), Params);
-	for (const FOverlapResult& Hit : Hits)
-	{
-		if (AIFTrainingEnemy* Enemy = Cast<AIFTrainingEnemy>(Hit.GetActor())) Enemy->ReceivePrototypeHit(18.0f);
-	}
+	PerformMeleeAttack(0.28f, 120.0f, 155.0f, 18.0f);
 }
 
 void AIFPlayableCharacter::HeavyAttack()
 {
+	PerformMeleeAttack(0.72f, 135.0f, 190.0f, 34.0f);
+}
+
+void AIFPlayableCharacter::PerformMeleeAttack(float Cooldown, float ForwardOffset, float Radius, float Damage)
+{
 	if (bIsPrototypeDefeated || AttackCooldown > 0.0f) return;
-	AttackCooldown = 0.72f;
+	AttackCooldown = Cooldown;
+	AIFTrainingEnemy* Target = LockedTarget.Get();
+	FVector Direction = GetActorForwardVector();
+	if (Target)
+	{
+		const FVector ToTarget = (Target->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
+		if (!ToTarget.IsNearlyZero())
+		{
+			Direction = ToTarget;
+			SetActorRotation(Direction.Rotation());
+		}
+	}
 	TArray<FOverlapResult> Hits;
-	FCollisionQueryParams Params(SCENE_QUERY_STAT(IFHeavyAttack), false, this);
-	GetWorld()->OverlapMultiByChannel(Hits, GetActorLocation() + GetActorForwardVector() * 135.0f,
-		FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(190.0f), Params);
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(IFMeleeAttack), false, this);
+	GetWorld()->OverlapMultiByChannel(Hits, GetActorLocation() + Direction * ForwardOffset,
+		FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(Radius), Params);
 	for (const FOverlapResult& Hit : Hits)
 	{
-		if (AIFTrainingEnemy* Enemy = Cast<AIFTrainingEnemy>(Hit.GetActor())) Enemy->ReceivePrototypeHit(34.0f);
+		AIFTrainingEnemy* Enemy = Cast<AIFTrainingEnemy>(Hit.GetActor());
+		if (!Enemy || (Target && Enemy != Target)) continue;
+		Enemy->ReceivePrototypeHit(Damage);
+		if (Target) break;
 	}
 }
 
