@@ -38,7 +38,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Confirm the fiend glows during its 0.5-second attack wind-up, deals damage if the player remains close, and cancels the attack if the player leaves range or stuns it.
 - [ ] Hold the movement stick sideways and tap Dodge. Check that the dodge follows the stick, then release the stick and confirm an idle dodge follows the character's facing direction.
 - [x] On physical Android 16, start a fresh arena, use `BugItGo 325 140 110 0 0 0`, and send an ADB Dodge tap about 0.38 seconds after the console command returns. The game logged `dodged incoming hit` 100 and 102 ms after the Dodge callback in two runs, with vitality still at 100. In the second run, return to melee range after the window expires and allow another strike. Vitality dropped to 92.
-- [ ] Verify that repeated Dodge taps during the 0.85-second cooldown do not extend hit protection.
+- [x] On physical Android 16, repeat the timed fiend setup with an earlier Dodge. After the teleport command returns, wait 0.20 seconds, tap Dodge, wait 0.15 seconds and tap again. The HUD logged both taps 200 ms apart, inside the 0.85-second cooldown. The fiend strike reduced vitality from 100 to 92, consistent with the second tap leaving the original protection window unchanged.
 - [ ] Dodge resolves without floor penetration.
 - [x] On the physical Android phone, ADB taps acquired and released the training enemy. At melee range the locked health bar showed 62/80 after Light and 28/80 after Heavy. Releasing lock restored the nearest-enemy label.
 - [ ] With two enemies inside melee reach, confirm only the locked enemy takes damage. Assess camera readability while steering with direct touch.
