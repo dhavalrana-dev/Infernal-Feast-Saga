@@ -61,6 +61,12 @@ void AIFPlayableCharacter::BeginPlay()
 	EnsureMobileHUD();
 }
 
+void AIFPlayableCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	EnsureMobileHUD();
+}
+
 void AIFPlayableCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	if (PrototypeMappingContext && EnhancedInputSubsystem.IsValid())
@@ -74,16 +80,25 @@ void AIFPlayableCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 void AIFPlayableCharacter::EnsureMobileHUD()
 {
 	if (MobileHUD) return;
-	if (APlayerController* PC = Cast<APlayerController>(GetController()))
+	APlayerController* PC = Cast<APlayerController>(GetController());
+	if (!PC || !IsLocallyControlled()) return;
+	MobileHUD = CreateWidget<UIFMobileHUD>(PC, UIFMobileHUD::StaticClass());
+	if (MobileHUD)
 	{
-		MobileHUD = CreateWidget<UIFMobileHUD>(PC, UIFMobileHUD::StaticClass());
-		if (MobileHUD) MobileHUD->AddToViewport(100);
+		MobileHUD->AddToViewport(100);
+		UE_LOG(LogTemp, Display, TEXT("InfernalFeast: native mobile HUD added for %s"), *GetNameSafe(this));
+	}
+	else
+	{
+		UE_LOG(LogTemp, Error, TEXT("InfernalFeast: failed to create native mobile HUD for %s"), *GetNameSafe(this));
 	}
 }
 
 void AIFPlayableCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	AttackCooldown = FMath::Max(0.0f, AttackCooldown - DeltaSeconds);
+	DodgeCooldown = FMath::Max(0.0f, DodgeCooldown - DeltaSeconds);
 	if (Controller && LockedTarget.IsValid())
 	{
 		const FVector ToTarget = LockedTarget->GetActorLocation() - GetActorLocation();

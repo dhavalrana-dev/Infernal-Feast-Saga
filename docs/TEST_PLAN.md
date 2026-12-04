@@ -1,6 +1,6 @@
 # Test Plan
 
-Editor and Win64 compilation have passed. A pre-HUD Editor startup smoke is diagnostic only; the native touch HUD has compile-only verification, and Android touch behavior defines the gameplay acceptance path.
+Editor and Win64 compilation have passed. Android startup and visual HUD rendering are confirmed on physical Android 16 hardware; Android touch behavior defines the gameplay acceptance path.
 
 ## Current graybox checks
 
@@ -10,8 +10,10 @@ Editor and Win64 compilation have passed. A pre-HUD Editor startup smoke is diag
 - [x] Pre-HUD Editor game-mode smoke loaded `/Game/Maps/L_Graybox` and selected `IFGrayboxGameMode` (older log entry; not evidence that the new HUD ran).
 - [x] Android arm64 target compiles with SDK Platform 36, Build Tools 36.0.0, NDK r28c, Java 21 and adb.
 - [x] Full Android cooked package creates `InfernalFeast-arm64.apk` and its OBB; installation succeeds on the Pixel_10_Pro_XL AVD.
-- [ ] AVD reaches `/Game/Maps/L_Graybox`: blocked by UE 5.8.4 Vulkan RHI assertion `PSO->VulkanPipeline == 0` during startup. AVD OpenGL ES 3.1 fallback is below UE's supported ES 3.2 minimum. Retest on a supported physical Android device.
-- [ ] Physical Android 16 / arm64 install: blocked by device policy (`INSTALL_FAILED_USER_RESTRICTED`, install canceled on device). Enable USB installs/accept the prompt, then retry.
+- [ ] AVD reaches `/Game/Maps/L_Graybox`: blocked by UE 5.8.4 Vulkan RHI assertion `PSO->VulkanPipeline == 0` during startup. AVD OpenGL ES 3.1 fallback is below UE's supported ES 3.2 minimum. Physical Android startup is confirmed.
+- [x] Physical Android 16 / arm64 APK and OBB install; `GameActivity` launches and remains alive. UE writes a Vulkan pipeline cache on the phone.
+- [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, the health/progression HUD, eight action buttons and the default touch sticks in landscape.
+- [ ] Confirm action-button input on-device. ADB taps on Light and Cast have produced black follow-up captures with the app process still alive; an empty-area tap preserves the rendered frame. This does not confirm the action result and needs investigation or a direct handset touch check.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
@@ -24,7 +26,7 @@ Editor and Win64 compilation have passed. A pre-HUD Editor startup smoke is diag
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
-Android build and package: `Build.bat InfernalFeast Android Development ...` compiled successfully. `RunUAT.bat BuildCookRun ... -cook -stage -pak -package -archive` produced the arm64 APK and OBB. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. A physical Android 16 / arm64 phone is detected, but its install security policy rejected the APK; runtime comparison is pending.
+Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. Automated ADB action-button taps produce a black follow-up capture while the app process remains alive; action response and touch movement/look remain unverified.
 
 ## Vertical slice test areas
 

@@ -13,6 +13,7 @@ class INFERNALFEAST_API AIFPlayableCharacter : public ACharacter
 
 public:
 	AIFPlayableCharacter();
+	virtual void PossessedBy(AController* NewController) override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;

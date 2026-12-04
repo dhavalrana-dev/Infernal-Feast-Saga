@@ -13,6 +13,7 @@ class INFERNALFEAST_API UIFMobileHUD : public UUserWidget
 	GENERATED_BODY()
 
 public:
+	virtual TSharedRef<SWidget> RebuildWidget() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 	virtual FReply NativeOnTouchStarted(const FGeometry& InGeometry, const FPointerEvent& InGestureEvent) override;

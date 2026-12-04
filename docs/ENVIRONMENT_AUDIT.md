@@ -24,7 +24,7 @@
 | Flutter | Checkout at `E:/flutter`; not used by the native Unreal Android target |
 | Blender | Blender 5.2 installed at `F:/Program Files/Blender Foundation/Blender 5.2/blender.exe` |
 | Blender MCP | No local Blender MCP connector/tool is exposed in this session. Local Blender Python remains available as a fallback. |
-| Physical Android device | ADB detects model `23127PN0CG`, arm64-v8a, Android 16/API 36. APK installation is currently rejected with `INSTALL_FAILED_USER_RESTRICTED`; enable USB installs/accept the device prompt before retrying. |
+| Physical Android device | ADB detects model `23127PN0CG`, arm64-v8a, Android 16/API 36. The APK and OBB install, and UE `GameActivity` visibly renders the graybox map and HUD on fresh launch. Automated taps on HUD action buttons lead to a black follow-up capture while the app process remains alive; input behavior needs further validation. |
 
 ## Available capacity
 
@@ -38,7 +38,7 @@ Epic's UE 5.8 release notes list VS 2022/2026 as supported and MSVC 14.50 as rec
 
 ## Blockers and remediation
 
-1. **Android runtime validation:** a full arm64 APK+OBB now builds with the installed SDK/NDK and runs through Android package installation. The Pixel AVD exits on an Unreal Vulkan PSO assertion before loading the game world. Validate on a supported physical Android device and investigate the emulator's Vulkan behavior. No software was installed during this audit.
+1. **Android runtime validation:** a full arm64 APK+OBB installs and visibly renders the map/HUD on the physical Android 16 phone. Validate touch and gameplay actions directly; investigate the black follow-up captures after automated action-button taps. The Pixel AVD exits on an Unreal Vulkan PSO assertion before loading the game world. No software was installed during this audit.
 2. **Blender MCP connection:** local Blender 5.2 is available, but the requested local MCP connector is not. Blender Python scripts are a viable local workflow if needed.
 3. **Compiler caution:** keep MSVC 14.51 noted; editor target compilation succeeded. Check future toolchain changes against UE's recommended 14.50 line.
 

@@ -10,11 +10,29 @@
 #include "Components/TextBlock.h"
 #include "Components/Widget.h"
 #include "Blueprint/WidgetTree.h"
+#include "Widgets/SWidget.h"
+
+TSharedRef<SWidget> UIFMobileHUD::RebuildWidget()
+{
+	if (!WidgetTree->RootWidget || ActionButtons.IsEmpty())
+	{
+		ActionButtons.Reset();
+		BuildLayout();
+	}
+	return Super::RebuildWidget();
+}
 
 void UIFMobileHUD::NativeConstruct()
 {
 	Super::NativeConstruct();
-	if (!WidgetTree->RootWidget) BuildLayout();
+	if (!WidgetTree->RootWidget || ActionButtons.IsEmpty())
+	{
+		ActionButtons.Reset();
+		BuildLayout();
+	}
+	if (WidgetTree->RootWidget) WidgetTree->RootWidget->SetVisibility(ESlateVisibility::Visible);
+	UE_LOG(LogTemp, Display, TEXT("InfernalFeast: mobile HUD constructed with root %s and %d action buttons"),
+		*GetNameSafe(WidgetTree->RootWidget), ActionButtons.Num());
 	if (ActionButtons.Num() >= 8)
 	{
 		ActionButtons[0]->OnPressed.AddDynamic(this, &UIFMobileHUD::OnLightPressed);

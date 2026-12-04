@@ -2,10 +2,12 @@
 #include "IFPlayableCharacter.h"
 #include "IFTrainingEnemy.h"
 #include "IFElementalResource.h"
+#include "Engine/DirectionalLight.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Components/LightComponent.h"
 #include "GameFramework/PlayerStart.h"
 #include "GameFramework/PlayerController.h"
 #include "Components/StaticMeshComponent.h"
@@ -49,6 +51,15 @@ void AIFGrayboxGameMode::SpawnGraybox()
 {
 	if (bGrayboxSpawned) return;
 	bGrayboxSpawned = true;
+	if (ADirectionalLight* KeyLight = GetWorld()->SpawnActor<ADirectionalLight>(FVector(0.0f, 0.0f, 900.0f), FRotator(-48.0f, -35.0f, 0.0f)))
+	{
+		KeyLight->SetMobility(EComponentMobility::Movable);
+		if (ULightComponent* LightComponent = KeyLight->GetLightComponent())
+		{
+			LightComponent->SetIntensity(12.0f);
+			LightComponent->SetCastShadows(false);
+		}
+	}
 	SpawnBlock(FVector(0, 0, -55), FVector(18, 18, 0.5f), FLinearColor(0.18f, 0.21f, 0.25f));
 	SpawnBlock(FVector(0, 920, 100), FVector(18, 0.35f, 2.0f), FLinearColor(0.28f, 0.33f, 0.38f));
 	SpawnBlock(FVector(0, -920, 100), FVector(18, 0.35f, 2.0f), FLinearColor(0.28f, 0.33f, 0.38f));

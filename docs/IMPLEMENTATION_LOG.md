@@ -59,3 +59,41 @@ Validate startup on a supported Android device, then check touch movement/camera
 ### Current status
 
 P1.4 Android compile/package is complete. P1.5 remains pending: the AVD has a Vulkan startup failure, and the physical phone requires USB install permission before it can be tested. Mobile gameplay behavior and performance are not yet accepted.
+
+## 2026-12-04 — P1 combat cooldown recovery
+
+### Completed
+
+- Fixed graybox attack and dodge cooldowns so they count down by frame time and become available again after their configured recovery interval.
+
+### Verification and remaining blockers
+
+- Retried APK installation on the connected Android 16 / arm64 phone. Android returned `INSTALL_FAILED_USER_RESTRICTED` again; the handset must allow USB installs and accept its confirmation prompt.
+- Tried to compile the updated Android target. UE's `Build.bat` reported that another invocation is already running and waited for its script lock. Stopped the waiting invocation without interrupting the active process. This code change has not yet been compiled.
+
+## 2026-12-04 — Physical Android install and launch
+
+### Completed
+
+- Installed the APK and transferred the cooked OBB to physical device `23127PN0CG` (Android 16/API 36, arm64-v8a).
+- Started `com.epicgames.unreal.GameActivity`. The process remains alive and UE logs a saved Vulkan device pipeline cache, with no Vulkan pipeline assertion in the captured log.
+
+### Remaining visual check
+
+- The phone was dozing with its lock screen active and the notification shade focused over the game. The captured image is black, so it does not establish that `/Game/Maps/L_Graybox` or the HUD rendered. Wake and unlock the handset for the visual and touch checks.
+- Retrying the Android compile for the cooldown change again encountered UE's existing `Build.bat` script lock; stopped the waiting invocation without interrupting another process. The change remains uncompiled.
+
+## 2026-12-04 — Android graybox render and HUD pass
+
+### Completed
+
+- Fixed runtime graybox lighting with a movable, shadowless directional light so the arena geometry is visible on the phone.
+- Fixed native UMG construction order with a `RebuildWidget` override, and ensured the HUD is created after possession. Fresh physical-device launch now displays the landscape arena, health/progression, eight action buttons and default touch sticks.
+- Fixed attack and dodge cooldown timers to recover each frame.
+- Rebuilt the full Android arm64 APK+OBB successfully and installed/transferred both to device `23127PN0CG` (Android 16/API 36).
+
+### Verification and remaining tasks
+
+- UE log confirms `/Game/Maps/L_Graybox` loads with `IFGrayboxGameMode`, the mobile HUD is constructed with eight action buttons, and Vulkan initializes on the physical phone.
+- An empty-area ADB tap preserves the rendered frame. ADB taps on Light and Cast are followed by a black screenshot with the app process still alive; restarting restores the visible scene. Treat action buttons, movement/look, combat and resource interactions as unverified until this touch/capture anomaly is investigated and input is checked directly on the handset.
+- AVD launch remains blocked by the UE 5.8.4 Vulkan pipeline assertion; the supported-device physical launch is now the primary runtime path.
