@@ -14,6 +14,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Physical Android 16 / arm64 APK and OBB install; `GameActivity` launches and remains alive. UE writes a Vulkan pipeline cache on the phone.
 - [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, player health/progression, nearest-enemy health at 80/80, nearest essence `BLOOM`, eight action buttons and default touch sticks in landscape.
 - [x] Latest defeat/respawn package installs and launches on the physical Android 16 phone; the game window has focus and startup logs confirm the eight-button HUD and all four starting resources. Captured a visible startup frame at `Artifacts/Android/physical-defeat-startup.png`.
+- [x] Reaction-feedback package compiles for Android arm64, installs and launches on the physical phone; the arena and existing HUD remain visible. Pair activation and the timed reaction banner still need a gameplay interaction check.
 - [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
 - [ ] Confirm action-button input on-device. ADB taps have not produced an action callback in the Unreal log; follow-up captures sometimes lose the HUD/arena even while the game remains foregrounded. ADB injection is inconclusive, so verify with direct handset touch before accepting button response.
 - [ ] On device, movement zone and right-side camera drag work together with multitouch.
@@ -25,6 +26,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Confirm the HUD essence hint updates after movement or a resource choice, including the no-resource-in-reach state.
 - [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
 - [ ] Exercise configured element-pair reactions on the device and confirm their damage, stun and healing outcomes.
+- [ ] Confirm a successful element pair displays its named reaction banner briefly without obscuring the enemy or touch controls.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
 - [ ] Dodge respects cooldown and resolves without floor penetration.
 - [ ] Lock-on selects and releases a valid target; camera behavior is readable.
@@ -34,7 +36,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
-Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB-injected action taps have not produced a logged action callback; gameplay touch response and the defeat countdown/respawn sequence remain unverified by direct play.
+Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch, including after adding reaction feedback. ADB-injected action taps have not produced a logged action callback; gameplay touch response, the reaction banner, and the defeat countdown/respawn sequence remain unverified by direct play.
 
 ## Vertical slice test areas
 

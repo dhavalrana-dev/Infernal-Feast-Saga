@@ -100,6 +100,7 @@ void AIFPlayableCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	AttackCooldown = FMath::Max(0.0f, AttackCooldown - DeltaSeconds);
 	DodgeCooldown = FMath::Max(0.0f, DodgeCooldown - DeltaSeconds);
+	ReactionFeedbackRemaining = FMath::Max(0.0f, ReactionFeedbackRemaining - DeltaSeconds);
 	if (bIsPrototypeDefeated)
 	{
 		RespawnRemaining = FMath::Max(0.0f, RespawnRemaining - DeltaSeconds);
@@ -378,4 +379,10 @@ void AIFPlayableCharacter::ApplyPrototypeHealing(float Amount)
 {
 	if (bIsPrototypeDefeated) return;
 	Health = FMath::Clamp(Health + FMath::Max(0.0f, Amount), 0.0f, 100.0f);
+}
+
+void AIFPlayableCharacter::NotifyElementReaction(EIFReactionKind Kind)
+{
+	RecentReactionKind = Kind;
+	ReactionFeedbackRemaining = 2.0f;
 }

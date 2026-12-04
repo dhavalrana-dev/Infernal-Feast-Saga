@@ -94,6 +94,7 @@ void AIFTrainingEnemy::ApplyElement(EIFElement Element, AIFPlayableCharacter* So
 				Other->ApplyPrototypeStun(Rule->StunSeconds);
 			}
 			if (Source && Rule->PlayerHeal > 0.0f) Source->ApplyPrototypeHealing(Rule->PlayerHeal);
+			if (Source) Source->NotifyElementReaction(Rule->Kind);
 			UE_LOG(LogTemp, Log, TEXT("Element reaction %d triggered for %s"), static_cast<int32>(Rule->Kind), *GetName());
 			bHasLastElement = false;
 			return;

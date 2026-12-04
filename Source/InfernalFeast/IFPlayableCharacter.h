@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "IFElementTypes.h"
 #include "IFPlayableCharacter.generated.h"
 
 struct FInputActionValue;
@@ -24,7 +25,10 @@ public:
 	float GetPrototypeHealth() const { return Health; }
 	bool IsPrototypeDefeated() const { return bIsPrototypeDefeated; }
 	float GetPrototypeRespawnRemaining() const { return RespawnRemaining; }
+	EIFReactionKind GetRecentReactionKind() const { return RecentReactionKind; }
+	float GetReactionFeedbackRemaining() const { return ReactionFeedbackRemaining; }
 	int32 GetCultivatedResources() const { return CultivatedResources; }
+	void NotifyElementReaction(EIFReactionKind Kind);
 
 protected:
 	virtual void BeginPlay() override;
@@ -67,6 +71,8 @@ private:
 	float SprintSpeed = 650.0f;
 	FTransform RespawnTransform = FTransform::Identity;
 	float RespawnRemaining = 0.0f;
+	float ReactionFeedbackRemaining = 0.0f;
+	EIFReactionKind RecentReactionKind = EIFReactionKind::SteamBurst;
 	bool bIsPrototypeDefeated = false;
 	UPROPERTY(Transient)
 	TObjectPtr<class UIFMobileHUD> MobileHUD;

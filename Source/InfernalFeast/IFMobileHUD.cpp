@@ -120,6 +120,17 @@ void UIFMobileHUD::BuildLayout()
 	ResourceHintSlot->SetPosition(FVector2D(0.0f, 80.0f));
 	ResourceHintSlot->SetSize(FVector2D(360.0f, 26.0f));
 
+	ReactionFeedbackLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("ReactionFeedback"));
+	ReactionFeedbackLabel->SetJustification(ETextJustify::Center);
+	ReactionFeedbackLabel->SetColorAndOpacity(FSlateColor(FLinearColor(1.0f, 0.80f, 0.32f)));
+	ReactionFeedbackLabel->SetFont(FSlateFontInfo(FCoreStyle::GetDefaultFont(), 20, FName("Bold")));
+	UCanvasPanelSlot* ReactionFeedbackSlot = GameplayCanvas->AddChildToCanvas(ReactionFeedbackLabel);
+	ReactionFeedbackSlot->SetAnchors(FAnchors(0.5f, 0.0f, 0.5f, 0.0f));
+	ReactionFeedbackSlot->SetAlignment(FVector2D(0.5f, 0.0f));
+	ReactionFeedbackSlot->SetPosition(FVector2D(0.0f, 106.0f));
+	ReactionFeedbackSlot->SetSize(FVector2D(360.0f, 30.0f));
+	ReactionFeedbackLabel->SetVisibility(ESlateVisibility::Collapsed);
+
 	CultivateLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("CultivateCount"));
 	CultivateLabel->SetText(FText::FromString(TEXT("SANCTUARY SEEDS  0")));
 	CultivateLabel->SetJustification(ETextJustify::Right);
@@ -206,6 +217,20 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 			HealthLabel->SetText(FText::FromString(FString::Printf(TEXT("VITALITY  %.0f / 100"), Health)));
 		}
 		CultivateLabel->SetText(FText::FromString(FString::Printf(TEXT("SANCTUARY SEEDS  %d"), Character->GetCultivatedResources())));
+		if (Character->GetReactionFeedbackRemaining() > 0.0f && !Character->IsPrototypeDefeated())
+		{
+			const TCHAR* ReactionNames[] = { TEXT("WILDFIRE"), TEXT("CONDUCTIVE ARC"), TEXT("ROOT SNARE"), TEXT("STEAM BURST"), TEXT("VOLATILE BURST") };
+			const int32 ReactionIndex = static_cast<int32>(Character->GetRecentReactionKind());
+			if (ReactionIndex >= 0 && ReactionIndex < UE_ARRAY_COUNT(ReactionNames))
+			{
+				ReactionFeedbackLabel->SetText(FText::FromString(FString::Printf(TEXT("%s!"), ReactionNames[ReactionIndex])));
+				ReactionFeedbackLabel->SetVisibility(ESlateVisibility::HitTestInvisible);
+			}
+		}
+		else
+		{
+			ReactionFeedbackLabel->SetVisibility(ESlateVisibility::Collapsed);
+		}
 		if (MovePointer != INDEX_NONE) Character->ApplyTouchMove(MoveInput);
 	}
 

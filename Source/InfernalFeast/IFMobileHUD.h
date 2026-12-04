@@ -45,6 +45,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<class UProgressBar> EnemyHealthBar;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> EnemyHealthLabel;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> ResourceHintLabel;
+	UPROPERTY(Transient) TObjectPtr<class UTextBlock> ReactionFeedbackLabel;
 	UPROPERTY(Transient) TObjectPtr<class UTextBlock> CultivateLabel;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UButton>> ActionButtons;
 	UPROPERTY(Transient) TArray<TObjectPtr<class UTextBlock>> ActionButtonLabels;
