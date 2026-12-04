@@ -358,7 +358,10 @@ AIFElementalResource* AIFPlayableCharacter::FindNearbyResource() const
 void AIFPlayableCharacter::CastResource()
 {
 	if (bIsPrototypeDefeated) return;
-	if (AIFElementalResource* Resource = FindNearbyResource()) Resource->Launch(GetActorForwardVector() + FVector(0, 0, 0.22f), 1250.0f, this);
+	if (AIFElementalResource* Resource = FindNearbyResource())
+	{
+		Resource->Launch(GetActorForwardVector() + FVector(0, 0, 0.22f), 1250.0f, this, LockedTarget.Get());
+	}
 }
 
 void AIFPlayableCharacter::ConsumeResource()

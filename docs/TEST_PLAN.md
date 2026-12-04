@@ -14,7 +14,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Physical Android 16 / arm64 APK and OBB install; `GameActivity` launches and remains alive. UE writes a Vulkan pipeline cache on the phone.
 - [x] On physical Android 16 / arm64 hardware, a fresh launch visibly renders `/Game/Maps/L_Graybox`, player health/progression, nearest-enemy health at 80/80, nearest essence `BLOOM`, eight action buttons and default touch sticks in landscape.
 - [x] Latest defeat/respawn package installs and launches on the physical Android 16 phone; the game window has focus and startup logs confirm the eight-button HUD and all four starting resources. Captured a visible startup frame at `Artifacts/Android/physical-defeat-startup.png`.
-- [x] Reaction-feedback package compiles for Android arm64, installs and launches on the physical phone; the arena and existing HUD remain visible. Pair activation and the timed reaction banner still need a gameplay interaction check.
+- [x] Reaction-feedback package compiles for Android arm64, installs and launches on the physical phone; the arena and existing HUD remain visible. The later locked-cast check below confirms the Root Snare banner.
 - [x] Enemy hit-feedback package compiles, installs and launches on the physical Android 16 phone; startup logs confirm the HUD and four resources. The enemy flash itself awaits a combat interaction check.
 - [x] Enemy-attack telegraph package builds, installs and launches on the physical phone; `GameActivity` has focus and the game process remains alive. Confirming the wind-up, hit timing and dodge cancellation remains pending.
 - [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
@@ -28,8 +28,9 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] On device, Consume/Cast/Cultivate each consume one nearby resource and produce distinct expected outcomes.
 - [ ] Confirm the HUD essence hint updates after movement or a resource choice, including the no-resource-in-reach state.
 - [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
-- [ ] Exercise configured element-pair reactions on the device and confirm their damage, stun and healing outcomes.
-- [ ] Confirm a successful element pair displays its named reaction banner briefly without obscuring the enemy or touch controls.
+- [x] On the physical Android 16 phone, acquire Lock from the starting position and tap Cast twice. Bloom reduced fiend health from 80 to 56. Tide reduced it to 22, consistent with a second 24-damage hit plus 10 Root Snare damage. The essence hint advanced from Bloom to Tide to no resource in reach.
+- [x] The HUD displayed `ROOT SNARE!` after the second impact and cleared it afterward. The Unreal log recorded the reaction on the training enemy.
+- [ ] Check Root Snare healing with missing health and measure its stun duration. Exercise the other configured pairs on the device.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
 - [ ] Confirm melee and thrown-resource hits produce a brief enemy hit flash and that it returns to its base appearance.
 - [ ] Confirm the fiend glows during its 0.5-second attack wind-up, deals damage if the player remains close, and cancels the attack if the player leaves range or stuns it.
@@ -44,7 +45,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.
 
-Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB-injected action taps have not produced a logged action callback; gameplay touch response, the reaction banner, hit flash, attack telegraph, and dodge timing remain unverified by direct play.
+Android build and package: `Scripts/BuildAndroid.ps1` completed Android arm64 compilation, cooking, staging, APK packaging and OBB creation. The AVD installs both, then exits during Vulkan pipeline initialization before loading the map. The exact assertion is in UE 5.8.4 `VulkanPipeline.cpp:2133`. The physical Android 16 / arm64 phone installs both files, launches `GameActivity`, and visibly renders the graybox map and HUD on fresh launch. ADB taps reached combat and resource actions. Direct-finger usability, the hit flash, attack telegraph and dodge timing still need hands-on play.
 
 ## Vertical slice test areas
 

@@ -35,6 +35,8 @@ Each eligible resource supports three distinct verbs:
 | Cast | Physics tool, damage, control or reaction setup | None unless recovered | May be lost, spent or exposed to danger |
 | Cultivate | Usually no immediate combat swing | Sanctuary restoration, unlock or route progress | Gives up a tactical answer now |
 
+In the graybox, Cast launches the nearest available essence from its position in the arena. With a fiend locked, the orb follows a ballistic arc toward the fiend's position when tapped. Obstacles can intercept it and a moving fiend can evade it. Free casts and targets outside ballistic reach use the guardian's forward throw.
+
 Resources remain authored data: family, mass/launch profile, reaction tags, consume effect, cultivate reward, recovery rules and visual/audio cues. The three choices should differ in cost and clarity, not in menu wording alone.
 
 ## Element families

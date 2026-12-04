@@ -2,6 +2,7 @@
 #include "IFTrainingEnemy.h"
 #include "IFPlayableCharacter.h"
 #include "Components/StaticMeshComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
 
 AIFElementalResource::AIFElementalResource()
@@ -47,26 +48,36 @@ void AIFElementalResource::UpdateElementAppearance()
 	}
 }
 
-void AIFElementalResource::Launch(FVector Direction, float Strength)
+void AIFElementalResource::Launch(FVector Direction, float Strength, APawn* Source, const AActor* AimTarget)
 {
+	if (bChoiceCommitted) return;
 	bChoiceCommitted = true;
-	OrbMesh->SetSimulatePhysics(true);
-	OrbMesh->AddImpulse(Direction.GetSafeNormal() * Strength, NAME_None, true);
-}
-
-void AIFElementalResource::Launch(FVector Direction, float Strength, APawn* Source)
-{
 	SetInstigator(Source);
-	Launch(Direction, Strength);
+	OrbMesh->SetSimulatePhysics(true);
+	OrbMesh->SetNotifyRigidBodyCollision(true);
+	if (AimTarget)
+	{
+		UGameplayStatics::FSuggestProjectileVelocityParameters Params(this, GetActorLocation(), AimTarget->GetActorLocation(), Strength);
+		// The orb's physics body handles collisions along the chosen arc.
+		Params.TraceOption = ESuggestProjVelocityTraceOption::DoNotTrace;
+		FVector Velocity;
+		if (UGameplayStatics::SuggestProjectileVelocity(Params, Velocity))
+		{
+			OrbMesh->SetLinearDamping(0.0f);
+			OrbMesh->SetPhysicsLinearVelocity(Velocity);
+			return;
+		}
+	}
+	OrbMesh->AddImpulse(Direction.GetSafeNormal() * Strength, NAME_None, true);
 }
 
 void AIFElementalResource::HandleHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
 {
-	if (bHasDamagedTarget) return;
+	if (!bChoiceCommitted || bHasDamagedTarget) return;
 	if (AIFTrainingEnemy* Enemy = Cast<AIFTrainingEnemy>(OtherActor))
 	{
+		bHasDamagedTarget = true;
 		Enemy->ReceivePrototypeHit(24.0f);
 		Enemy->ApplyElement(Element, Cast<AIFPlayableCharacter>(GetInstigator()));
-		bHasDamagedTarget = true;
 	}
 }
