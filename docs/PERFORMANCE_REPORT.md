@@ -26,6 +26,12 @@ Device profiles are planned as Entry, Mid, High and Flagship. None are configure
 
 ## Method
 
+### Android compositor baseline
+
+On 2026-12-04, sample the arm64 Development build (`e2b0281`) for 30 seconds with the graybox idle in the foreground on device `23127PN0CG` (Android 16). Enable and clear SurfaceFlinger TimeStats, wait 30 seconds, dump the counters, then disable them. Use the game's Unreal `SurfaceView` BLAST layer in the dump rather than the global compositor totals.
+
+The layer reported 1,816 frames, one dropped frame and one janky frame out of 1,815 timeline frames. The present-to-present histogram counted 1 interval in the 8 ms bucket, 1,814 in the 16 ms bucket and 1 in the 24 ms bucket. The layer requested 60 FPS. TimeStats separately flagged application buffer stuffing on 1,815 timeline frames. This short sample measures presentation cadence. CPU and GPU render times, input latency and sustained play remain unmeasured.
+
 Use `stat unit`, `stat fps`, Unreal Insights and Android GPU and system profiling tools where available. For each run, record the command, build configuration, commit, device model, OS version, scenario, duration and results. Repeat runs to check memory growth and thermal behavior.
 
 ## Package size
