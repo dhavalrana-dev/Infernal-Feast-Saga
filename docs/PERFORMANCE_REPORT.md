@@ -48,7 +48,20 @@ Using the same Android 16 phone and Development build, force-stop the app and st
 | 2 | 30371 | 476,301 | 652,292 |
 | 3 | 31010 | 474,499 | 650,352 |
 
-Memory did not rise across these three fresh processes. In-process memory growth across repeated encounters or a longer session remains unmeasured.
+Memory did not rise across these three fresh processes.
+
+### Android arena reload memory
+
+In one fresh game process on the same phone and build, sample memory 15 seconds after launch and 15 seconds after each of three development console commands, `open /Game/Maps/L_Graybox`. The Unreal log recorded the initial map load and all three reloads in PID 32280.
+
+| Sample | PSS (KiB) | RSS (KiB) |
+|---|---:|---:|
+| Initial launch | 474,272 | 649,680 |
+| Reload 1 | 462,164 | 638,088 |
+| Reload 2 | 461,765 | 637,696 |
+| Reload 3 | 462,027 | 637,952 |
+
+After the first reload, PSS stayed within a 399 KiB range. The samples cover idle map reloads. Memory growth during repeated combat in one loaded arena and over longer sessions remains unmeasured.
 
 Use `stat unit`, `stat fps`, Unreal Insights and Android GPU and system profiling tools where available. For each run, record the command, build configuration, commit, device model, OS version, scenario, duration and results. Repeat runs to check memory growth and thermal behavior.
 
