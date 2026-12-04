@@ -4,7 +4,7 @@ Record measured results only. Do not infer device performance from desktop runs 
 
 ## Status
 
-A short foreground idle run established the first process memory baseline on one physical phone. Frame time, pacing, thermals and repeated-run memory growth still need measurement. The Pixel_10_Pro_XL emulator fails during UE 5.8.4 Vulkan initialization.
+Short foreground idle runs on a physical Android 16 phone (ADB model `23127PN0CG`) established baselines for process memory and frame presentation cadence. CPU and GPU frame times, repeated-run memory growth, and sustained gameplay performance and thermals still need measurement. The Pixel_10_Pro_XL emulator fails during UE 5.8.4 Vulkan initialization.
 
 ## Targets (from the technical design)
 
@@ -25,6 +25,12 @@ Device profiles are planned as Entry, Mid, High and Flagship. None are configure
 | 2026-12-04 | arm64 Development, `e2b0281` gameplay build | `23127PN0CG`, Android 16 / API 36 | Fresh process, foreground graybox idle, samples at approximately 15, 25 and 35 s after launch | — | — | PSS 486,241 / 481,560 / 481,371 KiB. RSS 663,256 / 658,752 / 658,524 KiB | — | — | `adb shell dumpsys meminfo com.YourCompany.InfernalFeast` |
 
 ## Method
+
+### Android compositor baseline
+
+On 2026-12-04, sample the arm64 Development build (`e2b0281`) for 30 seconds with the graybox idle in the foreground on device `23127PN0CG` (Android 16). Enable and clear SurfaceFlinger TimeStats, wait 30 seconds, dump the counters, then disable them. Use the game's Unreal `SurfaceView` BLAST layer in the dump rather than the global compositor totals.
+
+The layer reported 1,816 frames, one dropped frame and one janky frame out of 1,815 timeline frames. The present-to-present histogram counted 1 interval in the 8 ms bucket, 1,814 in the 16 ms bucket and 1 in the 24 ms bucket. The layer requested 60 FPS. TimeStats separately flagged application buffer stuffing on 1,815 timeline frames. This short sample measures presentation cadence. CPU and GPU render times, input latency and sustained play remain unmeasured.
 
 Use `stat unit`, `stat fps`, Unreal Insights and Android GPU and system profiling tools where available. For each run, record the command, build configuration, commit, device model, OS version, scenario, duration and results. Repeat runs to check memory growth and thermal behavior.
 
