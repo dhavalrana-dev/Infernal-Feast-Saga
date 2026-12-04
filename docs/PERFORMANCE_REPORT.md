@@ -63,6 +63,19 @@ In one fresh game process on the same phone and build, sample memory 15 seconds 
 
 After the first reload, PSS stayed within a 399 KiB range. The samples cover idle map reloads. Memory growth during repeated combat in one loaded arena and over longer sessions remains unmeasured.
 
+### Android short thermal sample
+
+On the same Android 16 phone and Development build, run three blocks of eight cycles of movement and camera swipes followed by Light and Dodge taps. Keep GameActivity in the foreground. Sample `adb shell dumpsys thermalservice` and `adb shell dumpsys battery` before input and after each block.
+
+| Elapsed (s) | Android thermal status | Battery temperature |
+|---|---:|---:|
+| 0 | 0 | 36.0 °C |
+| 21.0 | 0 | 36.0 °C |
+| 42.1 | 0 | 36.0 °C |
+| 63.2 | 0 | 36.0 °C |
+
+Android reported AC power throughout. The samples establish a short baseline. The 20–30 minute thermal target and frame pacing over that duration remain unmeasured.
+
 Use `stat unit`, `stat fps`, Unreal Insights and Android GPU and system profiling tools where available. For each run, record the command, build configuration, commit, device model, OS version, scenario, duration and results. Repeat runs to check memory growth and thermal behavior.
 
 ## Package size
