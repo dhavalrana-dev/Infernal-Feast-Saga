@@ -304,8 +304,10 @@ AIFElementalResource* AIFPlayableCharacter::FindNearbyResource() const
 	float BestDistance = FMath::Square(330.0f);
 	for (AActor* Actor : Resources)
 	{
+		AIFElementalResource* Resource = Cast<AIFElementalResource>(Actor);
+		if (!Resource || !Resource->IsAvailableForChoice()) continue;
 		const float Distance = FVector::DistSquared(GetActorLocation(), Actor->GetActorLocation());
-		if (Distance < BestDistance) { BestDistance = Distance; Closest = Cast<AIFElementalResource>(Actor); }
+		if (Distance < BestDistance) { BestDistance = Distance; Closest = Resource; }
 	}
 	return Closest;
 }

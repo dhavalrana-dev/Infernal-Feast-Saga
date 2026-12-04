@@ -49,6 +49,7 @@ void AIFElementalResource::UpdateElementAppearance()
 
 void AIFElementalResource::Launch(FVector Direction, float Strength)
 {
+	bChoiceCommitted = true;
 	OrbMesh->SetSimulatePhysics(true);
 	OrbMesh->AddImpulse(Direction.GetSafeNormal() * Strength, NAME_None, true);
 }

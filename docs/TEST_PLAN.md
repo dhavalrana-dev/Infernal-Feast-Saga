@@ -25,7 +25,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
 - [ ] Dodge respects cooldown and resolves without floor penetration.
 - [ ] Lock-on selects and releases a valid target; camera behavior is readable.
-- [ ] Nearby resource can be launched, consumed and cultivated, one choice per object.
+- [ ] Nearby resource can be launched, consumed or cultivated; confirm a thrown resource is marked spent and cannot be selected again.
 - [ ] Restart after defeat restores a valid playable state.
 
 The standalone Win64 target compiles. Directly starting that un-cooked executable produced an async archive assertion before the world load; do not treat the raw executable as a runtime validation. Cook/package it before standalone execution. The Editor game-mode smoke is startup-only; it does not validate the Enhanced Input bindings.

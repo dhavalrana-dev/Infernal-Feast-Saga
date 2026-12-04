@@ -17,6 +17,7 @@ public:
 	void Launch(FVector Direction, float Strength, APawn* Source);
 	void SetElement(EIFElement NewElement);
 	EIFElement GetElement() const { return Element; }
+	bool IsAvailableForChoice() const { return !bChoiceCommitted; }
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Prototype|Element")
@@ -32,4 +33,5 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<class UMaterialInstanceDynamic> ElementMaterial;
 	bool bElementAppearanceInitialized = false;
+	bool bChoiceCommitted = false;
 };
