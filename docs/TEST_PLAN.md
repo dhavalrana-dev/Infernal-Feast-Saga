@@ -17,14 +17,15 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Reaction-feedback package compiles for Android arm64, installs and launches on the physical phone; the arena and existing HUD remain visible. The later locked-cast check below confirms the Root Snare banner.
 - [x] Enemy hit-feedback package compiles, installs and launches on the physical Android 16 phone; startup logs confirm the HUD and four resources. The enemy flash itself awaits a combat interaction check.
 - [x] Enemy-attack telegraph package builds, installs and launches on the physical phone; `GameActivity` has focus and the game process remains alive. Confirming the wind-up, hit timing and dodge cancellation remains pending.
-- [ ] Confirm the nearest-enemy health bar appears, tracks current health after hits and hides after the enemy is defeated.
+- [x] On physical Android, the unlocked fiend health bar showed 80 initially, 46 after Heavy and 28 after Light. A finishing Heavy removed the bar.
 - [ ] Verify action-button hit areas and effects with direct finger input; ADB touchscreen tap now produces the Light callback after explicit GameAndUI routing.
 - [x] Fresh physical Android launch logs GameAndUI with touch/click enabled; ADB touchscreen tap reaches Light action callback and swipes enter the configured move and look zones.
 - [ ] Confirm direct-finger movement and right-side camera drag work together with multitouch and feel reliable.
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
-- [ ] Confirm attack and dodge buttons show countdowns while cooling down and restore their action labels when ready.
+- [x] On physical Android, a Light tap 34 ms after Heavy reached the HUD while the shared cooldown was active. Fiend health stayed at 46. Both buttons displayed the countdown, then restored their labels. The next Light reduced fiend health to 28.
+- [ ] Confirm the Dodge button shows its cooldown countdown and restores its label.
 - [x] On physical Android 16, set guardian health to 60 in the development console, then tap Consume on Bloom. Vitality rose to 86 and seeds stayed at zero. Cultivate on Tide and then Spark raised seeds to one and two while vitality stayed at 86. After each choice, `getall IFElementalResource Element` showed only the selected orb had disappeared. The locked Cast checks below cover the projectile outcome.
 - [x] The essence hint advanced from Bloom to Tide to Spark to `NO RESOURCE IN REACH`. With only Ember left outside reach, tapping Cultivate, Consume and Cast again left Ember present, vitality at 86, seeds at two and the fiend at full health.
 - [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
