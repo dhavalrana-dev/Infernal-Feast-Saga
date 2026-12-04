@@ -13,8 +13,7 @@ class INFERNALFEAST_API AIFElementalResource : public AActor
 public:
 	AIFElementalResource();
 	virtual void BeginPlay() override;
-	void Launch(FVector Direction, float Strength);
-	void Launch(FVector Direction, float Strength, APawn* Source);
+	void Launch(FVector Direction, float Strength, APawn* Source = nullptr, const AActor* AimTarget = nullptr);
 	void SetElement(EIFElement NewElement);
 	EIFElement GetElement() const { return Element; }
 	bool IsAvailableForChoice() const { return !bChoiceCommitted; }
