@@ -23,13 +23,27 @@ AIFElementalResource::AIFElementalResource()
 void AIFElementalResource::BeginPlay()
 {
 	Super::BeginPlay();
+	bElementAppearanceInitialized = true;
+	UpdateElementAppearance();
+}
+
+void AIFElementalResource::SetElement(EIFElement NewElement)
+{
+	Element = NewElement;
+	if (bElementAppearanceInitialized) UpdateElementAppearance();
+}
+
+void AIFElementalResource::UpdateElementAppearance()
+{
+	if (!OrbMesh) return;
 	const FLinearColor ElementColor[] = {
 		FLinearColor(1.0f, 0.28f, 0.08f), FLinearColor(0.12f, 0.68f, 0.86f),
 		FLinearColor(0.34f, 0.82f, 0.36f), FLinearColor(0.78f, 0.70f, 0.18f)
 	};
-	if (UMaterialInstanceDynamic* Mat = OrbMesh->CreateAndSetMaterialInstanceDynamic(0))
+	if (!ElementMaterial) ElementMaterial = OrbMesh->CreateAndSetMaterialInstanceDynamic(0);
+	if (ElementMaterial)
 	{
-		Mat->SetVectorParameterValue(TEXT("Color"), ElementColor[static_cast<uint8>(Element)]);
+		ElementMaterial->SetVectorParameterValue(TEXT("Color"), ElementColor[static_cast<uint8>(Element)]);
 	}
 }
 

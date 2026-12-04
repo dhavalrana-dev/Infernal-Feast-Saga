@@ -68,9 +68,16 @@ void AIFGrayboxGameMode::SpawnGraybox()
 	SpawnBlock(FVector(330, 260, 15), FVector(1.0f, 1.0f, 0.35f), FLinearColor(0.47f, 0.34f, 0.20f));
 	SpawnBlock(FVector(-360, -240, 15), FVector(0.8f, 1.4f, 0.35f), FLinearColor(0.47f, 0.34f, 0.20f));
 	GetWorld()->SpawnActor<AIFTrainingEnemy>(AIFTrainingEnemy::StaticClass(), FVector(450, 140, 110), FRotator::ZeroRotator);
-	for (int32 Index = 0; Index < 4; ++Index)
+	const EIFElement StartingElements[] = { EIFElement::Ember, EIFElement::Tide, EIFElement::Bloom, EIFElement::Spark };
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(StartingElements); ++Index)
 	{
-		GetWorld()->SpawnActor<AIFElementalResource>(AIFElementalResource::StaticClass(),
-			FVector(-180.0f + Index * 110.0f, 280.0f, 85.0f), FRotator::ZeroRotator);
+		const FTransform ResourceTransform(FRotator::ZeroRotator, FVector(-180.0f + Index * 110.0f, 280.0f, 85.0f));
+		if (AIFElementalResource* Resource = GetWorld()->SpawnActorDeferred<AIFElementalResource>(
+			AIFElementalResource::StaticClass(), ResourceTransform))
+		{
+			Resource->SetElement(StartingElements[Index]);
+			Resource->FinishSpawning(ResourceTransform);
+			UE_LOG(LogTemp, Display, TEXT("InfernalFeast: spawned graybox resource element=%d"), static_cast<int32>(StartingElements[Index]));
+		}
 	}
 }

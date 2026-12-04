@@ -20,6 +20,8 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
 - [ ] On device, Consume/Cast/Cultivate each consume one nearby resource and produce distinct expected outcomes.
+- [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
+- [ ] Exercise configured element-pair reactions on the device and confirm their damage, stun and healing outcomes.
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
 - [ ] Dodge respects cooldown and resolves without floor penetration.
 - [ ] Lock-on selects and releases a valid target; camera behavior is readable.

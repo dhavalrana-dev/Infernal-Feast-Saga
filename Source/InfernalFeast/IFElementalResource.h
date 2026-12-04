@@ -15,6 +15,7 @@ public:
 	virtual void BeginPlay() override;
 	void Launch(FVector Direction, float Strength);
 	void Launch(FVector Direction, float Strength, APawn* Source);
+	void SetElement(EIFElement NewElement);
 	EIFElement GetElement() const { return Element; }
 
 protected:
@@ -25,4 +26,10 @@ protected:
 	UFUNCTION()
 	void HandleHit(class UPrimitiveComponent* HitComponent, AActor* OtherActor, class UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
 	bool bHasDamagedTarget = false;
+
+private:
+	void UpdateElementAppearance();
+	UPROPERTY(Transient)
+	TObjectPtr<class UMaterialInstanceDynamic> ElementMaterial;
+	bool bElementAppearanceInitialized = false;
 };
