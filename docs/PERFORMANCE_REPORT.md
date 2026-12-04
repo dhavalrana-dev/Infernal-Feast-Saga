@@ -38,6 +38,18 @@ On the same device and build, capture 30.02 seconds after a fresh launch using t
 
 The game layer reported 1,812 frames and zero drops. Present-to-present buckets were 8 ms (13), 16 ms (1,787), 24 ms (8) and 25 ms (4). SurfaceFlinger attributed all 16 reported janky frames out of 1,811 timeline frames to compositor scheduling and flagged buffer stuffing on all 1,811. The short idle sample reported one janky frame. Engine CPU and GPU timing and thermal behavior remain unmeasured.
 
+### Android repeated-launch memory
+
+Using the same Android 16 phone and Development build, force-stop the app and start `com.epicgames.unreal.SplashActivity` for each run. Wait 20 seconds, sample with `adb shell dumpsys meminfo com.YourCompany.InfernalFeast`, and confirm that `GameActivity` has window focus.
+
+| Launch | PID | PSS (KiB) | RSS (KiB) |
+|---|---:|---:|---:|
+| 1 | 30000 | 493,872 | 670,756 |
+| 2 | 30371 | 476,301 | 652,292 |
+| 3 | 31010 | 474,499 | 650,352 |
+
+Memory did not rise across these three fresh processes. In-process memory growth across repeated encounters or a longer session remains unmeasured.
+
 Use `stat unit`, `stat fps`, Unreal Insights and Android GPU and system profiling tools where available. For each run, record the command, build configuration, commit, device model, OS version, scenario, duration and results. Repeat runs to check memory growth and thermal behavior.
 
 ## Package size
