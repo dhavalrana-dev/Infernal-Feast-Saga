@@ -37,7 +37,7 @@ Each choice must have a clear, visible consequence. These routes are design goal
 
 ## Vertical slice definition
 
-One original playable guardian; an explorable Luminous Wilds path; three regular enemy archetypes and one elite; one multi-phase boss; Ember, Tide, Bloom and Spark; melee, dodge, parry/counter, optional lock-on and elemental abilities; physics-based object launching; Consume/Cast/Cultivate; one sanctuary restoration; a short narrative sequence and boss entrance; HUD, menu, pause, graphics options, results and persistent save. Target length: approximately 10–15 minutes. The graybox must prove the control/combat/resource loop before content production expands.
+One original playable guardian; an explorable Luminous Wilds path; three regular enemy archetypes and one elite; one multi-phase boss; Ember, Tide, Bloom and Spark; melee, dodge, parry/counter, optional lock-on and elemental abilities; one temporary elemental transformation or equivalent powerful ability; physics-based object launching; Consume/Cast/Cultivate with a small carried inventory; one sanctuary restoration; a short narrative sequence and boss entrance; HUD, menu, pause, graphics options, results and persistent save. Target length: approximately 10–15 minutes. The graybox must prove the control/combat/resource loop before content production expands.
 
 ## Competitive references
 

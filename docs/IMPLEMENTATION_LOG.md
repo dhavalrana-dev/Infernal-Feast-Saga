@@ -110,3 +110,18 @@ P1.4 Android compile/package is complete. P1.5 remains pending: the AVD has a Vu
 
 - Fresh physical launch logs the map and HUD construction and shows the arena, HUD and touch sticks.
 - ADB-injected button taps have not emitted the new action callback logs. Some follow-up captures are dark, and one attempt showed Android pause/focus events; later attempts kept the game foregrounded. Treat ADB taps as inconclusive and verify with direct handset touch before accepting the input path.
+
+## 2026-12-04 — Documentation aligned with the project briefs
+
+### Completed
+
+- Compared the docs with the master brief, the AAA upgrade brief and the historical GroveQuest document. The AAA brief sets the genre, camera and slice length; the master brief's other requirements still apply.
+- Added to the design docs: carried inventory, effect-and-cost preview before choices, recoverable or visibly lost casts, a visible Cultivate payoff, sacrifice examples, temporary transformation in the vertical slice, and HUD feedback rules.
+- Added to the technical design: the planned class structure, central balance data, the run state machine, target directory layout, Git LFS rules and the Blender Python workflow.
+- Recorded decisions D-007 (palette), D-008 (balance values) and D-009 (directory layout timing).
+- Expanded `ASSET_REGISTER.csv` to the master brief's 24 fields and corrected the material entry. Added `PERFORMANCE_REPORT.md` with no measurements yet.
+- Added Phase 2 system requirements to the roadmap and recorded device-visibility and replay issues in Known Issues.
+
+### Build and tests
+
+Documentation only. No build or test was run.

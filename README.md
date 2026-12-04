@@ -14,4 +14,4 @@ See [docs/README.md](docs/README.md) for the documentation index and [docs/DEVEL
 
 ## Graybox controls
 
-The graybox includes an Android landscape touch HUD with drag movement/look, combat and resource buttons, and a safe-zone health/progression display. Keyboard/mouse and gamepad bindings remain available for iteration; Android packaging and device validation are pending because the SDK/NDK toolchain is not installed.
+The graybox includes an Android landscape touch HUD with drag movement/look, combat and resource buttons, and a safe-zone health/progression display. Keyboard/mouse and gamepad bindings remain available for iteration. `Scripts/BuildAndroid.ps1` builds the Android arm64 APK and OBB, which run on a physical Android 16 phone; direct-finger play and performance measurements are still pending.

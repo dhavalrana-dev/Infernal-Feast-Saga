@@ -23,3 +23,15 @@ Keyboard/mouse bindings enable immediate graybox iteration. Production touch inp
 ## D-006 — No asset purchases or unrelated project reuse
 
 Use built-in shapes or properly licensed free assets; do not modify Gearbound or import its work. Record provenance before production use.
+
+## D-007 — Art bible palette replaces the master brief palette
+
+`ART_BIBLE.md` uses its own palette tokens for the AAA-inspired direction. They differ from the master brief's proposed palette; for example, Spark is ivory (`#F5E8A9`) rather than violet (`#A994FF`), and Ember is gold (`#F0A94A`) rather than coral (`#FF7759`). The art bible is the source of truth. Revisit after the first look-development pass, and keep element identity readable without relying on color alone.
+
+## D-008 — Graybox balance values differ from the master brief table
+
+The master brief's starting values (basic enemy health 30, object impact damage 15, healing sacrifice 25, dodge cooldown 2 s) were written for a short physics roguelite. The third-person melee graybox uses its own hypotheses (enemy health 80, cast damage 24, Consume heal 26, dodge cooldown 0.85 s), recorded in `GAME_BALANCE.md`. Both sets are starting points, and neither is validated. Retune through playtests and keep the values in central balance data.
+
+## D-009 — Adopt the master brief's directory layout as content arrives
+
+The target Content, Source, Scripts and Docs layout is recorded in `TECHNICAL_DESIGN.md`. The graybox keeps its flat layout until production content or a second gameplay module needs the structure, which avoids moving files without benefit. Migrate before the first external asset is imported.

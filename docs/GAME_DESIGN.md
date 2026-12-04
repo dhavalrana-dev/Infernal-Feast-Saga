@@ -23,7 +23,7 @@ Landscape, over-the-shoulder third-person action. Move, sprint, evade, target, a
 | Lock on | Tab | Right stick click |
 | Cast / consume / cultivate | E / F / C | North face button / right shoulder / D-pad up |
 
-These are prototype bindings built with Enhanced Input; touch controls and remapping are not implemented.
+These are prototype bindings built with Enhanced Input. Touch controls are provided by the native mobile HUD (see the UI and UX specification); remapping is not implemented.
 
 ### Consume, Cast or Cultivate
 
@@ -38,6 +38,31 @@ Each eligible resource supports three distinct verbs:
 In the graybox, Cast launches the nearest available essence from its position in the arena. With a fiend locked, the orb follows a ballistic arc toward the fiend's position when tapped. Obstacles can intercept it and a moving fiend can evade it. Free casts and targets outside ballistic reach use the guardian's forward throw.
 
 Resources remain authored data: family, mass/launch profile, reaction tags, consume effect, cultivate reward, recovery rules and visual/audio cues. The three choices should differ in cost and clarity, not in menu wording alone.
+
+#### Choice rules
+
+- Before the player commits, show the expected effect and cost of each choice, for example "+26 vitality", "throw: 24 damage, Ember", or "+1 sanctuary seed".
+- A resource used for one choice cannot also be used for another. It cannot be extracted after Consume or Cast unless it is recovered.
+- Prevent duplicated resources and accidental double activation. The graybox already commits each orb once.
+- Cultivate must return something the player can see. In the slice that is sanctuary restoration progress. In the graybox, a placeholder reward is acceptable, such as seeds opening a gate or granting a small permanent bonus.
+- A Cast resource that misses or leaves play must either return to a recoverable state or be marked lost, according to visible rules. It must never be stranded silently.
+
+#### Sacrifice examples (hypotheses from the master brief)
+
+- Sacrifice a rare seed to restore health.
+- Consume an elemental core for a large area reaction.
+- Destroy a protective charm to prevent lethal damage once.
+- Sacrifice a creature essence to amplify elemental damage temporarily.
+
+These are candidates to test, not committed features.
+
+### Inventory
+
+The guardian carries a small inventory of collected resources, so choices are not only made at the pickup location. The starting hypothesis comes from the master brief: 3 starting slots and 5 at most in the prototype. The HUD shows the slots, and the choice prompt applies to the selected slot. The graybox currently has no inventory and acts on the nearest uncommitted orb within 330 cm. Inventory is Phase 2 work.
+
+### Temporary transformation
+
+The vertical slice needs one temporary elemental transformation or an equivalent powerful ability, such as briefly taking on an element's traits after consuming its core. Its trigger, duration, cost and interaction with Consume/Cast/Cultivate are still to be designed. It is not in the graybox.
 
 ## Element families
 
