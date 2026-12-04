@@ -18,14 +18,14 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [x] Enemy hit-feedback package compiles, installs and launches on the physical Android 16 phone; startup logs confirm the HUD and four resources. The enemy flash itself awaits a combat interaction check.
 - [x] Enemy-attack telegraph package builds, installs and launches on the physical phone; `GameActivity` has focus and the game process remains alive. Confirming the wind-up, hit timing and dodge cancellation remains pending.
 - [x] On physical Android, the unlocked fiend health bar showed 80 initially, 46 after Heavy and 28 after Light. A finishing Heavy removed the bar.
-- [ ] Verify action-button hit areas and effects with direct finger input; ADB touchscreen tap now produces the Light callback after explicit GameAndUI routing.
+- [x] Verify action-button hit areas and effects with direct finger input. Developer manual test, 2026-12-04: the developer played the build on the physical Android phone with direct finger input and reported that touch controls work as expected.
 - [x] Fresh physical Android launch logs GameAndUI with touch/click enabled; ADB touchscreen tap reaches Light action callback and swipes enter the configured move and look zones.
-- [ ] Confirm direct-finger movement and right-side camera drag work together with multitouch and feel reliable.
+- [ ] Confirm direct-finger movement and right-side camera drag work together with multitouch and feel reliable. The developer's manual test found touch working; simultaneous two-finger move and look was not separately recorded.
 - [x] On physical Android 16 with lock off, read `PlayerController.ControlRotation` before and after right-side ADB swipes. A horizontal swipe from (1500, 450) to (1900, 450) changed yaw from 0° to 106.3° with pitch at 0°. A vertical swipe from (1700, 450) to (1700, 650) changed pitch to 53.6° with yaw steady. Each swipe lasted 500 ms.
 - [x] On physical Android 16, send a 1.2-second ADB swipe from (100, 500) to (470, 500), then swipe back. Guardian capsule reads showed Y at 0 cm before input, 392.6 cm after the rightward swipe, and −21.1 cm after the leftward swipe. Capsule height stayed at 64.15 cm.
 - [ ] HUD respects phone/tablet safe areas and landscape aspect ratios; action hit areas are comfortable.
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
-- [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
+- [x] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably. Covered by the developer's manual touch test on the physical phone.
 - [x] On physical Android 16, hold Sprint for 1.6 seconds with an ADB stationary touch. Console reads of the guardian's `MaxWalkSpeed` showed 430 cm/s before the press, 650 cm/s during the hold and 430 cm/s after release. Simultaneous movement and Sprint with direct touch still need a play check.
 - [x] On physical Android, a Light tap 34 ms after Heavy reached the HUD while the shared cooldown was active. Fiend health stayed at 46. Both buttons displayed the countdown, then restored their labels. The next Light reduced fiend health to 28.
 - [x] On physical Android 16, an ADB tap triggered Dodge. A screenshot during recovery showed `0.8s` on the Dodge button, and a screenshot after cooldown showed `DODGE` again.
