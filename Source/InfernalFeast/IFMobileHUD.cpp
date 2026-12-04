@@ -13,6 +13,7 @@
 #include "Components/Widget.h"
 #include "Blueprint/WidgetTree.h"
 #include "EngineUtils.h"
+#include "Kismet/GameplayStatics.h"
 #include "Widgets/SWidget.h"
 
 TSharedRef<SWidget> UIFMobileHUD::RebuildWidget()
@@ -166,6 +167,17 @@ void UIFMobileHUD::BuildLayout()
 	MakeActionButton(FText::FromString(TEXT("CAST")), FVector2D(-96.0f, -218.0f), ElementColor);
 	MakeActionButton(FText::FromString(TEXT("CONSUME")), FVector2D(-190.0f, -38.0f), ChoiceColor);
 	MakeActionButton(FText::FromString(TEXT("CULTIVATE")), FVector2D(-96.0f, -38.0f), ChoiceColor);
+	UButton* Replay = MakeActionButton(FText::FromString(TEXT("REPLAY")), FVector2D(-284.0f, -38.0f), ChoiceColor);
+	Replay->SetTouchMethod(EButtonTouchMethod::DownAndUp);
+	Replay->SetClickMethod(EButtonClickMethod::DownAndUp);
+	Replay->OnClicked.AddDynamic(this, &UIFMobileHUD::OnReplayClicked);
+}
+
+void UIFMobileHUD::OnReplayClicked()
+{
+	const FString LevelName = UGameplayStatics::GetCurrentLevelName(this);
+	UE_LOG(LogTemp, Display, TEXT("InfernalFeast action: Replay level=%s"), *LevelName);
+	UGameplayStatics::OpenLevel(this, FName(*LevelName));
 }
 
 UButton* UIFMobileHUD::MakeActionButton(const FText& Label, FVector2D Position, FLinearColor Color)

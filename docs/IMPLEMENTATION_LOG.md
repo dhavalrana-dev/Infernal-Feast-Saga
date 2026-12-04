@@ -153,3 +153,16 @@ Documentation only. No build or automated test was run.
 - `Scripts/BuildAndroid.ps1` built the arm64 APK and OBB; the package installed and launched on the physical Android 16 phone.
 - A fresh-launch screenshot confirmed element colours, the fiend and guardian colours, readable surfaces and no engine joysticks. The developer's direct-finger session on the joystick-free build logged touch and action events.
 - Scripted ADB input later failed with `Input event injection ... failed` because of the phone's USB debugging security setting, so the wind-up glow and hit flash were not seen on device.
+
+## 2026-12-04 — Arena replay button
+
+### Completed
+
+- Added a REPLAY button to the mobile HUD. It reloads the current map, which restores the training fiend and all four orbs. It fires on release, which helps prevent accidental presses.
+- Added an `InfernalFeast action: Replay` log line so device checks can confirm the press directly.
+- Updated Known Issues, the test plan, the roadmap and the UI specification.
+
+### Build and tests
+
+- The developer's direct-finger session on the physical Android 16 phone reloaded the arena after Consume, Cast and melee use. The log shows the map load, a rebuilt nine-button HUD and all four orbs spawned again.
+- The replay log line was added afterwards; its Android rebuild was still running when this was committed.

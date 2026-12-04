@@ -37,6 +37,7 @@ private:
 	UFUNCTION() void OnCastPressed();
 	UFUNCTION() void OnConsumePressed();
 	UFUNCTION() void OnCultivatePressed();
+	UFUNCTION() void OnReplayClicked();
 
 	UPROPERTY(Transient) TObjectPtr<class UCanvasPanel> RootCanvas;
 	UPROPERTY(Transient) TObjectPtr<class UCanvasPanel> GameplayCanvas;
