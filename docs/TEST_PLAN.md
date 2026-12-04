@@ -25,7 +25,7 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Launch with `bLeftHandedLayout=True` in `[/Script/InfernalFeast.IFMobileHUD]`; confirm mirrored action cluster, right-side movement and left-side look zones on a phone.
 - [ ] On device, light/heavy attacks, dodge, lock-on and sprint respond reliably.
 - [x] On physical Android, a Light tap 34 ms after Heavy reached the HUD while the shared cooldown was active. Fiend health stayed at 46. Both buttons displayed the countdown, then restored their labels. The next Light reduced fiend health to 28.
-- [ ] Confirm the Dodge button shows its cooldown countdown and restores its label.
+- [x] On physical Android 16, an ADB tap triggered Dodge. A screenshot during recovery showed `0.8s` on the Dodge button, and a screenshot after cooldown showed `DODGE` again.
 - [x] On physical Android 16, set guardian health to 60 in the development console, then tap Consume on Bloom. Vitality rose to 86 and seeds stayed at zero. Cultivate on Tide and then Spark raised seeds to one and two while vitality stayed at 86. After each choice, `getall IFElementalResource Element` showed only the selected orb had disappeared. The locked Cast checks below cover the projectile outcome.
 - [x] The essence hint advanced from Bloom to Tide to Spark to `NO RESOURCE IN REACH`. With only Ember left outside reach, tapping Cultivate, Consume and Cast again left Ember present, vitality at 86, seeds at two and the fiend at full health.
 - [x] Physical Android startup log records one graybox resource for each element enum: Ember (0), Tide (1), Bloom (2) and Spark (3).
