@@ -42,35 +42,60 @@ void AIFTrainingEnemy::BeginPlay()
 void AIFTrainingEnemy::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if (HitFlashRemaining > 0.0f)
+	HitFlashRemaining = FMath::Max(0.0f, HitFlashRemaining - DeltaSeconds);
+	AttackCooldown = FMath::Max(0.0f, AttackCooldown - DeltaSeconds);
+	AIFPlayableCharacter* Player = Cast<AIFPlayableCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+	const float Distance = Player ? FVector::Dist2D(Player->GetActorLocation(), GetActorLocation()) : TNumericLimits<float>::Max();
+	if (AttackTelegraphRemaining > 0.0f)
 	{
-		HitFlashRemaining = FMath::Max(0.0f, HitFlashRemaining - DeltaSeconds);
-		if (BodyMaterial)
+		if (!Player || Player->IsPrototypeDefeated() || Distance > 190.0f)
 		{
-			const float FlashAlpha = HitFlashDuration > 0.0f ? HitFlashRemaining / HitFlashDuration : 0.0f;
-			BodyMaterial->SetVectorParameterValue(TEXT("Color"), FMath::Lerp(BaseBodyColor, FLinearColor(1.0f, 0.72f, 0.58f), FlashAlpha));
+			AttackTelegraphRemaining = 0.0f;
+		}
+		else
+		{
+			AttackTelegraphRemaining = FMath::Max(0.0f, AttackTelegraphRemaining - DeltaSeconds);
+			if (AttackTelegraphRemaining <= 0.0f)
+			{
+				Player->ReceivePrototypeHit(8.0f);
+				AttackCooldown = 1.1f;
+			}
 		}
 	}
+	UpdateBodyColor();
 	if (StunRemaining > 0.0f)
 	{
 		StunRemaining = FMath::Max(0.0f, StunRemaining - DeltaSeconds);
 		return;
 	}
-	AttackCooldown = FMath::Max(0.0f, AttackCooldown - DeltaSeconds);
-	AIFPlayableCharacter* Player = Cast<AIFPlayableCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
 	if (!Player) return;
 	const FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
-	const float Distance = ToPlayer.Size2D();
 	if (Distance > 145.0f && Distance < 1100.0f)
 	{
 		AddMovementInput(ToPlayer.GetSafeNormal2D(), 0.42f);
 		SetActorRotation(FMath::RInterpTo(GetActorRotation(), ToPlayer.Rotation(), DeltaSeconds, 7.0f));
 	}
-	else if (Distance <= 145.0f && AttackCooldown <= 0.0f)
+	else if (Distance <= 145.0f && AttackCooldown <= 0.0f && AttackTelegraphRemaining <= 0.0f)
 	{
-		Player->ReceivePrototypeHit(8.0f);
-		AttackCooldown = 1.1f;
+		AttackTelegraphRemaining = AttackTelegraphDuration;
+		UpdateBodyColor();
 	}
+}
+
+void AIFTrainingEnemy::UpdateBodyColor()
+{
+	if (!BodyMaterial) return;
+	FLinearColor DisplayColor = BaseBodyColor;
+	if (HitFlashRemaining > 0.0f)
+	{
+		const float FlashAlpha = HitFlashDuration > 0.0f ? HitFlashRemaining / HitFlashDuration : 0.0f;
+		DisplayColor = FMath::Lerp(BaseBodyColor, FLinearColor(1.0f, 0.72f, 0.58f), FlashAlpha);
+	}
+	else if (AttackTelegraphRemaining > 0.0f)
+	{
+		DisplayColor = FLinearColor(1.0f, 0.38f, 0.04f);
+	}
+	BodyMaterial->SetVectorParameterValue(TEXT("Color"), DisplayColor);
 }
 
 void AIFTrainingEnemy::ReceivePrototypeHit(float Damage)
@@ -78,13 +103,15 @@ void AIFTrainingEnemy::ReceivePrototypeHit(float Damage)
 	if (CurrentHealth <= 0.0f || Damage <= 0.0f) return;
 	CurrentHealth = FMath::Max(0.0f, CurrentHealth - Damage);
 	HitFlashRemaining = HitFlashDuration;
-	if (BodyMaterial) BodyMaterial->SetVectorParameterValue(TEXT("Color"), FLinearColor(1.0f, 0.72f, 0.58f));
+	UpdateBodyColor();
 	if (CurrentHealth <= 0.0f) Destroy();
 }
 
 void AIFTrainingEnemy::ApplyPrototypeStun(float Seconds)
 {
 	StunRemaining = FMath::Max(StunRemaining, Seconds);
+	AttackTelegraphRemaining = 0.0f;
+	UpdateBodyColor();
 	if (GetCharacterMovement()) GetCharacterMovement()->StopMovementImmediately();
 }
 
