@@ -14,3 +14,11 @@
 - Dodge follows movement input and falls back to the character's facing direction. The first 0.20 seconds protect against incoming damage. Dodge animation and perfect-dodge rewards are pending.
 - The Mobile Forward config is an initial baseline; Android compilation and device support/performance remain unverified.
 - The historical `.docx` still contains former GroveQuest direction; `docs/README.md` identifies it as superseded.
+- Android screenshots show the element orbs and fiend in the default grey checker material. The runtime `Color` tint is not applied on device, so elements are identified only by HUD text, and the fiend's orange wind-up and hit flash cannot be seen. A project material that exposes `Color` is needed.
+- Unreal's built-in virtual joysticks are still drawn over the custom touch HUD; the right-hand ring sits under the action buttons.
+- In the Android screenshots the arena has a black sky with no ambient light, and the guardian is not visible in frame. The cause is not yet investigated.
+- The graybox does not reset on respawn. A defeated fiend is destroyed, and consumed, cultivated or cast orbs never return, so the encounter cannot be repeated without restarting the app.
+- A cast orb that misses stays in the world, committed and unusable. The game design now requires missed casts to be recoverable or visibly lost.
+- Resource choices act immediately without showing their effect or cost first, as the master brief requires. Consume can be used at full health and wastes the orb.
+- There is no carried inventory, temporary transformation, run state machine or central balance data yet. These are Phase 2 items in the roadmap.
+- The repository has no Git LFS rules yet; add them before importing binary assets.

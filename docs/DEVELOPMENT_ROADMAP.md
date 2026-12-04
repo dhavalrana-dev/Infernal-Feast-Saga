@@ -24,6 +24,16 @@ Deliver the first Android-first playable loop in the graybox arena. Desktop targ
 
 Build one original guardian, first region path, three regular enemy archetypes, elite and multi-phase boss; implement four element families, one restoration mechanic, narrative/boss sequences, HUD/menu/settings/results and versioned saving.
 
+Systems this phase also needs, from the master and AAA briefs:
+
+- Carried inventory (3 starting slots, 5 at most) with an effect-and-cost preview before each choice.
+- One temporary elemental transformation or equivalent powerful ability.
+- Explicit run state machine with save behaviour at each transition and duplicate-reward protection.
+- Central balance data (`UIFBalanceSettings`, then Primary Data Assets) replacing hardcoded values.
+- Components for health, elements, inventory, targeting and sacrifice, introduced as needed.
+- A project element material, impact feedback (hit-stop, camera impulse, optional haptics) and first device profiles.
+- Directory layout migration (D-009) and Git LFS rules before the first external asset.
+
 **Gate:** 10–15 minute slice meets playability, content, save and presentation acceptance criteria.
 
 ## Phase 3 — Art, animation, VFX and audio

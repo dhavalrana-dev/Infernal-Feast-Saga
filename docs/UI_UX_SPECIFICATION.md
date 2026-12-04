@@ -11,7 +11,9 @@ Landscape-first, safe-area-aware, high-contrast fantasy UI. Reusable UMG compone
 - Center/arena: unobstructed combat and contextual lock target health.
 - Lower left: customizable movement stick.
 - Lower right: light/heavy, dodge, elemental ability and context action cluster.
-- Resource choice prompt appears only while a resource is selected; show Consume, Cast and Cultivate with distinct cost/reward cues.
+- Bottom area: carried resource slots (3 at the start, 5 at most in the prototype).
+- Resource choice prompt appears only while a resource is selected; show Consume, Cast and Cultivate with distinct cost/reward cues. State the expected effect and cost before the player commits, and avoid accidental double activation.
+- Feedback: short hit-stop of about 40–80 ms on significant impacts, brief adjustable camera impulses and optional haptics. Hit-stop must not pause saves, timers or UI navigation.
 - Aim mode: direction/charge preview, valid target highlight and predicted reaction cue.
 
 ## Screens
