@@ -125,3 +125,15 @@ P1.4 Android compile/package is complete. P1.5 remains pending: the AVD has a Vu
 ### Build and tests
 
 Documentation only. No build or test was run.
+
+## 2026-12-04 — Developer manual touch test recorded
+
+### Completed
+
+- Recorded the developer's manual test: the build was played on the physical Android 16 phone with direct finger input, and touch controls were reported working.
+- Marked the direct-finger action-button and action-response checks as passed in the test plan. Left simultaneous multitouch, safe areas, the left-handed layout and lock-on camera readability open because they were not separately reported.
+- Updated roadmap tasks P1.3 and P1.5 and the current checkpoint. The Phase 1 gate remains blocked on arena replay and on-device readability.
+
+### Build and tests
+
+Documentation only. No build or automated test was run.
