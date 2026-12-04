@@ -36,7 +36,8 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Hold the movement stick sideways and tap Dodge. Check that the dodge follows the stick, then release the stick and confirm an idle dodge follows the character's facing direction.
 - [ ] Dodge an incoming strike while still in enemy reach. A hit in the first 0.20 seconds should leave health unchanged and log `dodged incoming hit`. After protection expires, hits should reduce health normally. Repeated taps during the 0.85-second cooldown should not extend protection.
 - [ ] Dodge resolves without floor penetration.
-- [ ] Lock-on selects and releases a valid target; camera behavior is readable.
+- [x] On the physical Android phone, ADB taps acquired and released the training enemy. At melee range the locked health bar showed 62/80 after Light and 28/80 after Heavy. Releasing lock restored the nearest-enemy label.
+- [ ] With two enemies inside melee reach, confirm only the locked enemy takes damage. Assess camera readability while steering with direct touch.
 - [ ] Nearby resource can be launched, consumed or cultivated; confirm a thrown resource is marked spent and cannot be selected again.
 - [ ] Restart after defeat restores a valid playable state.
 - [ ] Confirm defeat shows the respawn countdown, blocks player actions, and restores full health and control at the original start point.

@@ -259,16 +259,18 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 		CooldownDisplayRefreshRemaining = 0.1f;
 	}
 
+	const AIFPlayableCharacter* Player = GetPlayerCharacter();
+	AIFTrainingEnemy* LockedEnemy = Player ? Player->LockedTarget.Get() : nullptr;
 	EnemyRefreshRemaining -= InDeltaTime;
-	if (!HUDTrackedEnemy.IsValid() || EnemyRefreshRemaining <= 0.0f)
+	if (!LockedEnemy && EnemyRefreshRemaining <= 0.0f)
 	{
 		HUDTrackedEnemy.Reset();
 		float ClosestDistanceSquared = FMath::Square(1800.0f);
-		if (AIFPlayableCharacter* Character = GetPlayerCharacter())
+		if (Player)
 		{
 			for (TActorIterator<AIFTrainingEnemy> It(GetWorld()); It; ++It)
 			{
-				const float DistanceSquared = FVector::DistSquared(Character->GetActorLocation(), It->GetActorLocation());
+				const float DistanceSquared = FVector::DistSquared(Player->GetActorLocation(), It->GetActorLocation());
 				if (DistanceSquared < ClosestDistanceSquared)
 				{
 					ClosestDistanceSquared = DistanceSquared;
@@ -279,9 +281,10 @@ void UIFMobileHUD::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 		EnemyRefreshRemaining = 0.5f;
 	}
 
-	if (AIFTrainingEnemy* Enemy = HUDTrackedEnemy.Get())
+	if (AIFTrainingEnemy* Enemy = LockedEnemy ? LockedEnemy : HUDTrackedEnemy.Get())
 	{
-		EnemyHealthLabel->SetText(FText::FromString(FString::Printf(TEXT("NEAREST FIEND  %.0f / %.0f"), Enemy->GetCurrentHealth(), Enemy->GetMaxHealth())));
+		EnemyHealthLabel->SetText(FText::FromString(FString::Printf(TEXT("%s  %.0f / %.0f"),
+			LockedEnemy ? TEXT("LOCKED FIEND") : TEXT("NEAREST FIEND"), Enemy->GetCurrentHealth(), Enemy->GetMaxHealth())));
 		EnemyHealthBar->SetPercent(Enemy->GetHealthPercent());
 		EnemyHealthLabel->SetVisibility(ESlateVisibility::HitTestInvisible);
 		EnemyHealthBar->SetVisibility(ESlateVisibility::HitTestInvisible);
