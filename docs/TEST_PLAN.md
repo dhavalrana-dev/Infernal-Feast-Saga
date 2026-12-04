@@ -33,7 +33,9 @@ Editor and Win64 compilation have passed. Android startup and visual HUD renderi
 - [ ] Light and heavy attacks damage the enemy at their intended ranges.
 - [ ] Confirm melee and thrown-resource hits produce a brief enemy hit flash and that it returns to its base appearance.
 - [ ] Confirm the fiend glows during its 0.5-second attack wind-up, deals damage if the player remains close, and cancels the attack if the player leaves range or stuns it.
-- [ ] Dodge respects cooldown and resolves without floor penetration.
+- [ ] Hold the movement stick sideways and tap Dodge. Check that the dodge follows the stick, then release the stick and confirm an idle dodge follows the character's facing direction.
+- [ ] Dodge an incoming strike while still in enemy reach. A hit in the first 0.20 seconds should leave health unchanged and log `dodged incoming hit`. After protection expires, hits should reduce health normally. Repeated taps during the 0.85-second cooldown should not extend protection.
+- [ ] Dodge resolves without floor penetration.
 - [ ] Lock-on selects and releases a valid target; camera behavior is readable.
 - [ ] Nearby resource can be launched, consumed or cultivated; confirm a thrown resource is marked spent and cannot be selected again.
 - [ ] Restart after defeat restores a valid playable state.

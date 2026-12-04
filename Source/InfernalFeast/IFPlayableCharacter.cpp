@@ -308,7 +308,11 @@ void AIFPlayableCharacter::Dodge()
 {
 	if (bIsPrototypeDefeated || DodgeCooldown > 0.0f) return;
 	DodgeCooldown = 0.85f;
-	LaunchCharacter(GetActorForwardVector() * 720.0f + FVector(0, 0, 65.0f), true, true);
+	DodgeProtectionEndsAt = GetWorld()->GetTimeSeconds() + 0.20;
+	FVector Direction = GetPendingMovementInputVector().GetSafeNormal2D();
+	if (Direction.IsNearlyZero()) Direction = GetLastMovementInputVector().GetSafeNormal2D();
+	if (Direction.IsNearlyZero()) Direction = GetActorForwardVector().GetSafeNormal2D();
+	LaunchCharacter(Direction * 720.0f + FVector(0, 0, 65.0f), true, true);
 }
 
 void AIFPlayableCharacter::ToggleLockOn()
@@ -370,6 +374,11 @@ void AIFPlayableCharacter::CultivateResource()
 void AIFPlayableCharacter::ReceivePrototypeHit(float Damage)
 {
 	if (bIsPrototypeDefeated) return;
+	if (GetWorld()->GetTimeSeconds() < DodgeProtectionEndsAt)
+	{
+		UE_LOG(LogTemp, Display, TEXT("InfernalFeast: dodged incoming hit"));
+		return;
+	}
 	Health = FMath::Max(0.0f, Health - Damage);
 	if (Health <= 0.0f)
 	{
